@@ -12,6 +12,7 @@ export type CaseComparisonSliderProps = {
   width: number;
   height: number;
   caption: string;
+  arabic?: boolean;
 };
 
 export function CaseComparisonSlider({
@@ -21,11 +22,15 @@ export function CaseComparisonSlider({
   width,
   height,
   caption,
+  arabic = false,
 }: CaseComparisonSliderProps) {
   const [activeView, setActiveView] = useState<'before' | 'after'>('before');
   const [transitionCount, setTransitionCount] = useState(0);
   const captionId = useId();
   const photoId = useId();
+  const viewLabel = (view: 'before' | 'after') => arabic
+    ? (view === 'before' ? 'قبل' : 'بعد')
+    : (view === 'before' ? 'Before' : 'After');
   const activeImage = activeView === 'before' ? before : after;
 
   const showView = (view: 'before' | 'after') => {
@@ -46,7 +51,7 @@ export function CaseComparisonSlider({
         <img
           key={activeView}
           src={activeImage.src}
-          alt={activeImage.alt}
+          alt={arabic ? `${caseTitle} ${viewLabel(activeView)} العلاج` : activeImage.alt}
           width={width}
           height={height}
           loading="lazy"
@@ -64,19 +69,19 @@ export function CaseComparisonSlider({
         )}
 
         <span className="absolute top-4 left-4 z-10 rounded-full border border-white/10 bg-black/80 px-3 py-1 text-xs font-semibold text-white shadow-lg">
-          {activeView === 'before' ? 'Before' : 'After'}
+          {viewLabel(activeView)}
         </span>
       </div>
 
       <div
         role="group"
-        aria-label={`${caseTitle} photo view`}
+        aria-label={arabic ? `صور ${caseTitle}` : `${caseTitle} photo view`}
         aria-describedby={captionId}
         className="case-comparison-controls grid grid-cols-2 gap-2 border-t border-white/10 bg-black/60 p-3"
       >
         {(['before', 'after'] as const).map((view) => {
           const isActive = activeView === view;
-          const label = view === 'before' ? 'Before' : 'After';
+          const label = viewLabel(view);
 
           return (
             <button
@@ -84,7 +89,7 @@ export function CaseComparisonSlider({
               type="button"
               aria-controls={photoId}
               aria-pressed={isActive}
-              aria-label={`Show ${view} photo for ${caseTitle}`}
+              aria-label={arabic ? `اعرض صورة ${label} العلاج في ${caseTitle}` : `Show ${view} photo for ${caseTitle}`}
               onClick={() => showView(view)}
               className={`min-h-11 rounded-xl border px-4 py-2 text-sm font-semibold transition duration-200 ${
                 isActive
@@ -102,8 +107,8 @@ export function CaseComparisonSlider({
         <h2 className="font-serif text-2xl text-white">{caseTitle}</h2>
         <p className="mt-2 text-sm leading-6 text-gray-400">{caption}</p>
         <p className="mt-3 text-xs leading-5 text-gray-400">
-          Individual outcomes vary. This comparison is clinical documentation, not a promise of a
-          similar result.
+          {arabic ? 'النتائج بتختلف من شخص للتاني. الصور للتوثيق ومش ضمان لنتيجة مماثلة.'
+            : 'Individual outcomes vary. This comparison is clinical documentation, not a promise of a similar result.'}
         </p>
       </figcaption>
     </figure>

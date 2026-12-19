@@ -1,12 +1,34 @@
 import fs from 'fs';
 import path from 'path';
 
-const distRoot = path.resolve(process.cwd(), 'dist');
+const distRoot = path.resolve(process.cwd(), process.env.HS_CLINIC_BUILD_OUTPUT || 'dist');
 const generatedPrivateFiles = [path.resolve(distRoot, 'about.md')];
 const publicImagesRoot = path.resolve(distRoot, 'images');
 const approvedPublicImagePaths = new Set([
   path.resolve(publicImagesRoot, 'og-hs-clinic.webp'),
 ]);
+
+for (let figure = 1; figure <= 39; figure += 1) {
+  approvedPublicImagePaths.add(
+    path.resolve(
+      publicImagesRoot,
+      'literature',
+      'full-mouth-worn-dentition',
+      `dentistry-10-00051-g${String(figure).padStart(3, '0')}.webp`,
+    ),
+  );
+}
+
+for (let image = 1; image <= 15; image += 1) {
+  approvedPublicImagePaths.add(
+    path.resolve(
+      publicImagesRoot,
+      'literature',
+      'full-arch-digital-workflow',
+      `CRID-2025-9947626-g${String(image).padStart(3, '0')}.webp`,
+    ),
+  );
+}
 
 for (const target of generatedPrivateFiles) {
   if (!target.startsWith(`${distRoot}${path.sep}`)) {

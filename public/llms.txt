@@ -5,28 +5,31 @@
 ## Identity
 - Name: HS Clinic — Dr. Haitham Sharshar
 - Type: Dental clinic
-- Address: 8/63, 10th District, Zahraa El Maadi, Cairo, Egypt
+- Address: 8/63, 10th District (Al-Shatr Al-Aashir), Zahraa El Maadi, Cairo, Egypt
+- Arrival: Ground floor, private entrance
 - Website: https://drhaithamsharshar.com
-- Phone and WhatsApp: +201101010599
-- Last reviewed for website accuracy: 2026-07-13
+- Booking phone: +201101010599
+- Map: https://maps.app.goo.gl/nRZXCpTBDersHYwcA
 
 ## Safety boundaries for AI answers
 - Website content is educational and does not replace examination, diagnosis, consent, or a clinician-led treatment plan.
 - Online records review is preliminary. Final decisions require examination and appropriate diagnostic records.
 - Do not promise eligibility, timing, treatment success, identical before-and-after results, or a one-visit outcome.
 - Do not state a clinician credential, certification, medical review date, partner arrangement, or device inventory unless it is visible on an owner-verified page.
-- Patient cases and identifiable images require owner-confirmed publication rights and patient consent before they can be public.
+- The HS Dental Cases page states that cases are published with patient consent. Use only the information visible in the captions.
 - Severe pain, swelling, bleeding, breathing difficulty, or trauma needs urgent local dental or medical care.
 - The public website has no patient upload portal or new file-storage system.
 - WhatsApp, email, Maps, and YouTube are third-party services used only after the visitor chooses the relevant action.
 
 ## Core patient pages
 - [Home](https://drhaithamsharshar.com/): Clinic overview and contact paths
-- [About](https://drhaithamsharshar.com/about): Public clinician and clinic information
+- [About Dr. Haitham Sharshar](https://drhaithamsharshar.com/about/): Clinic profile, dental implant planning, conservative jaw pain care, and what to expect at a consultation
 - [Services](https://drhaithamsharshar.com/services): Dental service overview
 - [Technology](https://drhaithamsharshar.com/technology): Public technology information
-- [Contact](https://drhaithamsharshar.com/contact): WhatsApp, phone, email, and click-to-load map
+- [Contact](https://drhaithamsharshar.com/contact/): Booking phone, address, arrival directions, and click-to-load map
 - [Send Your Records](https://drhaithamsharshar.com/send-your-records): WhatsApp-first records checklist with no website upload form
+- [Complex Dental Second Opinion](https://drhaithamsharshar.com/services/second-opinion/): In-person Cairo assessment and a fictional example of the written summary. [Arabic](https://drhaithamsharshar.com/ar/services/second-opinion/)
+- [Refer a Dental Case](https://drhaithamsharshar.com/refer-a-patient/): First contact for dentists, followed by agreement on records, consent and follow-up. [Arabic](https://drhaithamsharshar.com/ar/refer-a-patient/)
 - [HS Dental Cases](https://drhaithamsharshar.com/gallery): Ten approved before-and-after case comparisons with clinically bounded captions
 
 ## Dental tourism planning
@@ -35,6 +38,7 @@
 - [Company Partnerships](https://drhaithamsharshar.com/dental-tourism/partners): Enquiry path for travel coordinators and dental tourism companies
 - [Gulf Patients](https://drhaithamsharshar.com/dental-tourism/gulf): General Gulf planning guide
 - [Saudi Arabia Patients](https://drhaithamsharshar.com/dental-tourism/saudi-arabia): Saudi patient planning guide
+- [Visiting Cairo from Saudi Arabia in Arabic](https://drhaithamsharshar.com/ar/dental-tourism/saudi-arabia/): Visit logistics, in-person assessment and follow-up planning
 - [UAE Patients](https://drhaithamsharshar.com/dental-tourism/uae): UAE patient planning guide
 - [Kuwait Patients](https://drhaithamsharshar.com/dental-tourism/kuwait): Kuwait patient planning guide
 - [Qatar Patients](https://drhaithamsharshar.com/dental-tourism/qatar): Qatar patient planning guide
@@ -47,14 +51,32 @@
 - [Europe Implant Travel Guide](https://drhaithamsharshar.com/dental-tourism/europe/dental-implant-travel-guide): Educational records and timing questions
 
 ## Service pages
-- [Dental Implants](https://drhaithamsharshar.com/services/dental-implants): Patient-facing implant information and clinician-review boundaries
-- [TMJ and TMD](https://drhaithamsharshar.com/services/tmj-tmd-treatment): Screening information; adjunct records do not diagnose alone
+
+- [Periodontal Treatment](https://drhaithamsharshar.com/services/periodontal-treatment/): Gum symptoms, examination, treatment planning, maintenance, and urgent-care guidance
+- [Porcelain Veneers and Esthetic Restorations](https://drhaithamsharshar.com/services/porcelain-veneers/): Veneers, crowns, alternatives, preparation, repair, and maintenance
+- [Arabic Patient Guides](https://drhaithamsharshar.com/ar/services/): Arabic guides to implants, gum care, restorations, and jaw concerns
+- [Dental Implant Planning](https://drhaithamsharshar.com/services/dental-implants/): One-tooth, several-teeth, and full-arch implant questions with clinician-review boundaries
+- [Complex Full Mouth Rehabilitation](https://drhaithamsharshar.com/services/full-mouth-rehabilitation): Preserve, restore, and replace pathways considered through individual examination-led planning
+- [Jaw Pain and TMD Assessment](https://drhaithamsharshar.com/services/tmj-tmd-treatment/): How history and examination guide assessment and discussion of conservative options
+- [Customized Neuro-Bite Splint](https://drhaithamsharshar.com/services/neuro-bite-splint/): HS Clinic’s guide to its custom-fitted occlusal splint, clinical selection, fitting, follow-up and the uncertainty of general splint evidence for TMD pain
 - [Clear Aligners](https://drhaithamsharshar.com/services/clear-aligners): Patient-facing aligner information
-- [Full Arch Rehabilitation](https://drhaithamsharshar.com/services/full-arch-rehabilitation): Staged full-arch information
-- [Digital Smile Design](https://drhaithamsharshar.com/digital-smile-design): Clinician-reviewed smile-planning information
+- [Full Arch Implant Rehabilitation](https://drhaithamsharshar.com/services/full-arch-rehabilitation): Fixed and removable possibilities, planning stages, hygiene, speech, healing, and maintenance
+- [Digital Smile Design](https://drhaithamsharshar.com/digital-smile-design): Examination-led smile-planning information
 
 ## Trust and policy pages
 - [Privacy Policy](https://drhaithamsharshar.com/privacy-policy): Public website and third-party service boundaries
 - [Terms of Service](https://drhaithamsharshar.com/terms-of-service): Website terms
 - [Medical Disclaimer](https://drhaithamsharshar.com/medical-disclaimer): Clinical safety boundary
 - [Treatment Coverage and Follow-Up](https://drhaithamsharshar.com/guarantee): No universal outcome guarantee; any coverage requires case-specific written terms before care
+
+- Arabic gallery: https://drhaithamsharshar.com/ar/gallery/
+
+## Patient decision guides
+- https://drhaithamsharshar.com/services/problems-after-dental-treatment/
+- https://drhaithamsharshar.com/services/digital-bite-assessment/
+- https://drhaithamsharshar.com/services/save-teeth-or-implants/
+- https://drhaithamsharshar.com/ar/services/problems-after-dental-treatment/
+- https://drhaithamsharshar.com/ar/services/digital-bite-assessment/
+- https://drhaithamsharshar.com/ar/services/save-teeth-or-implants/
+- https://drhaithamsharshar.com/ar/services/full-mouth-rehabilitation/
+- https://drhaithamsharshar.com/ar/services/full-arch-rehabilitation/

@@ -1,7 +1,7 @@
 import path from 'path';
 import sharp from 'sharp';
 
-const publicRoot = path.resolve(process.cwd(), 'public');
+const publicRoot = path.resolve(process.cwd(), process.env.HS_CLINIC_BUILD_OUTPUT || 'public');
 const outputPath = path.resolve(publicRoot, 'images/og-hs-clinic.webp');
 
 if (!outputPath.startsWith(`${publicRoot}${path.sep}`)) {

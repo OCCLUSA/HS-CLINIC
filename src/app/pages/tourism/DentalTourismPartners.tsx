@@ -127,6 +127,11 @@ export default function DentalTourismPartners() {
           <Link to="/privacy-policy" className="text-gold-300 mt-3 inline-block text-xs hover:text-white">
             Read the website privacy boundary
           </Link>
+          <p className="mt-4">
+            <Link to="/refer-a-patient/" className="text-gold-300 inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">
+              Dentists can start a clinical referral here
+            </Link>
+          </p>
         </div>
       </section>
 

@@ -1,3 +1,5 @@
 https://www.drhaithamsharshar.com/*  https://drhaithamsharshar.com/:splat  301!
 http://www.drhaithamsharshar.com/*  https://drhaithamsharshar.com/:splat  301!
-/* /index.html 200
+# The public routes are prerendered to static files. Keep the Studio launcher.
+/studio /index.html 200
+/* /404.html 404

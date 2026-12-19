@@ -1,7 +1,10 @@
 import { createClient } from '@sanity/client';
 import fs from 'fs';
 import path from 'path';
-import 'dotenv/config';
+
+const releaseOutput = process.env.HS_CLINIC_BUILD_OUTPUT;
+if (!releaseOutput) await import('dotenv/config');
+const distDir = path.resolve(process.cwd(), releaseOutput || 'dist');
 
 const sanityClient = createClient({
   projectId: process.env.VITE_SANITY_PROJECT_ID || 'nk38o90y',
@@ -10,7 +13,8 @@ const sanityClient = createClient({
   useCdn: false,
 });
 
-const SITE_URL = 'https://drhaithamsharshar.com';
+const clinic = JSON.parse(fs.readFileSync(new URL('../src/data/clinic.json', import.meta.url), 'utf8'));
+const SITE_URL = clinic.website;
 const routeManifestPath = path.resolve(process.cwd(), 'src/data/public-routes.json');
 const publicRoutes = JSON.parse(fs.readFileSync(routeManifestPath, 'utf8'));
 const allowedChangeFrequencies = new Set([
@@ -22,6 +26,12 @@ const allowedChangeFrequencies = new Set([
   'yearly',
   'never',
 ]);
+const lastmodPattern = /^\d{4}-\d{2}-\d{2}$/;
+const caseImagePattern = /^dr-haitham-sharshar-cairo-.*-(before|after)-\d+-case-quality-v2-[^/]+\.webp$/i;
+
+function pageUrl(routePath) {
+  return routePath === '/' ? `${SITE_URL}/` : `${SITE_URL}${routePath}/`;
+}
 
 function validateRouteManifest(routes) {
   if (!Array.isArray(routes) || routes.length === 0) {
@@ -41,7 +51,9 @@ function validateRouteManifest(routes) {
       typeof route.sitemap !== 'boolean' ||
       typeof route.prerender !== 'boolean' ||
       !validPriority ||
-      !allowedChangeFrequencies.has(route.changefreq)
+      !allowedChangeFrequencies.has(route.changefreq) ||
+      (route.lastmod !== undefined &&
+        (typeof route.lastmod !== 'string' || !lastmodPattern.test(route.lastmod)))
     ) {
       throw new Error(`Incomplete public route metadata: ${route.path}`);
     }
@@ -50,6 +62,34 @@ function validateRouteManifest(routes) {
     }
     seen.add(route.path);
   }
+}
+
+function collectCaseImages() {
+  const assetsDirectory = path.join(distDir, 'assets');
+  if (!fs.existsSync(assetsDirectory)) {
+    throw new Error('Built assets are required before adding patient image sitemap entries.');
+  }
+
+  const images = fs
+    .readdirSync(assetsDirectory)
+    .filter((filename) => caseImagePattern.test(filename))
+    .sort((a, b) => a.localeCompare(b));
+
+  if (images.length !== 20) {
+    throw new Error(`Expected 20 approved patient photographs in dist/assets, found ${images.length}.`);
+  }
+
+  return images.map((filename) => {
+    const match = filename.match(/^(.*)-(before|after)-(\d+)-case-quality-v2-/i);
+    const phase = match?.[2]?.toLowerCase() ?? 'comparison';
+    const caseId = match?.[3] ?? 'approved';
+    const title = `HS Dental Case ${caseId} ${phase} treatment`;
+    return {
+      loc: `${SITE_URL}/assets/${filename}`,
+      title,
+      caption: `${title}. Approved clinical documentation shown as an unaltered comparison.`,
+    };
+  });
 }
 
 function escapeXml(value) {
@@ -81,15 +121,19 @@ async function fetchDynamicServiceRoutes() {
     console.log(`✅ Found ${entries.length} dynamic service routes from Sanity.`);
     return entries;
   } catch (error) {
-    console.warn(`⚠️ Sanity service routes unavailable: ${error.message}`);
-    return [];
+    throw new Error(`Could not verify approved Sanity service routes: ${error.message}`);
   }
 }
 
-function renderUrl(entry) {
+function renderUrl(entry, caseImages = []) {
   const lastmod = entry.lastmod ? `\n    <lastmod>${escapeXml(entry.lastmod)}</lastmod>` : '';
+  const images = caseImages
+    .map(
+      (image) => `\n    <image:image>\n      <image:loc>${escapeXml(image.loc)}</image:loc>\n      <image:title>${escapeXml(image.title)}</image:title>\n      <image:caption>${escapeXml(image.caption)}</image:caption>\n    </image:image>`,
+    )
+    .join('');
   return `  <url>
-    <loc>${escapeXml(`${SITE_URL}${entry.path}`)}</loc>${lastmod}
+    <loc>${escapeXml(pageUrl(entry.path))}</loc>${lastmod}${images}
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority}</priority>
   </url>`;
@@ -100,34 +144,59 @@ async function generateSitemap() {
   validateRouteManifest(publicRoutes);
 
   const dynamicEntries = await fetchDynamicServiceRoutes();
+  const caseImages = collectCaseImages();
+  const ownedPaths = new Set(publicRoutes.map((route) => route.path));
   const entryMap = new Map();
   for (const route of publicRoutes.filter((entry) => entry.indexable && entry.sitemap)) {
     entryMap.set(route.path, route);
   }
   for (const route of dynamicEntries) {
-    entryMap.set(route.path, route);
+    if (!ownedPaths.has(route.path)) entryMap.set(route.path, route);
   }
 
   const entries = [...entryMap.values()].sort((a, b) => a.path.localeCompare(b.path));
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${entries.map(renderUrl).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${entries.map((entry) => renderUrl(entry, entry.path === '/gallery' ? caseImages : [])).join('\n')}
 </urlset>
 `;
 
-  const targets = [
-    path.resolve(process.cwd(), 'dist/sitemap.xml'),
-    path.resolve(process.cwd(), 'public/sitemap.xml'),
-  ];
+  const targets = [path.join(distDir, 'sitemap.xml')];
+  if (!releaseOutput) targets.push(path.resolve('public/sitemap.xml'));
   for (const target of targets) {
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, xml, 'utf8');
   }
 
-  console.log(`✅ Sitemap written with ${entries.length} indexable URLs; noindex routes omitted.`);
+  console.log(`✅ Sitemap written with ${entries.length} indexable URLs and ${caseImages.length} patient images; noindex routes omitted.`);
 }
 
-generateSitemap().catch((error) => {
-  console.error('❌ Sitemap generation failed:', error);
+function writeAiGuide() {
+  const guidePath = path.resolve('public/llms.txt');
+  const guide = fs.readFileSync(guidePath, 'utf8');
+  const identityStart = guide.indexOf('## Identity');
+  const nextSection = guide.indexOf('## Safety boundaries for AI answers');
+  if (identityStart < 0 || nextSection <= identityStart) {
+    throw new Error('llms.txt must contain its identity and safety sections in order.');
+  }
+  const name = `${clinic.name} — ${clinic.doctorName}`;
+  const identity = [
+    '## Identity',
+    `- Name: ${name}`,
+    '- Type: Dental clinic',
+    `- Address: ${[clinic.streetAddress, clinic.city, clinic.country].join(', ')}`,
+    `- Arrival: ${clinic.entrance}`,
+    `- Website: ${clinic.website}`,
+    `- Booking phone: ${clinic.bookingPhone}`,
+    `- Map: ${clinic.mapsUrl}`,
+    '',
+    '',
+  ].join('\n');
+  const output = `# ${name}${guide.slice(guide.indexOf('\n'), identityStart)}${identity}${guide.slice(nextSection)}`;
+  fs.writeFileSync(path.join(distDir, 'llms.txt'), output, 'utf8');
+}
+
+generateSitemap().then(writeAiGuide).catch((error) => {
+  console.error('❌ Sitemap or AI guide generation failed:', error);
   process.exit(1);
 });

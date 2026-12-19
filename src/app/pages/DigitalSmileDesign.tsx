@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import {
+  CLINIC_ID,
   DEFAULT_OG_IMAGE,
   SEO,
   SITE_NAME,
@@ -73,6 +74,7 @@ export default function DigitalSmileDesign() {
     description: seo.description,
     url: seo.canonical,
     inLanguage: 'en',
+    publisher: { '@id': CLINIC_ID },
   };
 
   return (
@@ -179,9 +181,12 @@ export default function DigitalSmileDesign() {
             ))}
           </div>
           <div className="mt-10 rounded-2xl border border-white/10 bg-black/25 p-6 text-center">
+            <p className="mb-3 text-sm leading-7 text-gray-300">
+              Compare <Link to="/services/porcelain-veneers/" className="text-gold-300 underline underline-offset-4 hover:text-white">porcelain veneers, crowns and other restorative options</Link> before discussing a smile plan.
+            </p>
             <p className="text-sm leading-7 text-gray-300">
-              No patient photograph or before-and-after comparison is published on this page without
-              documented publication consent and owner approval.
+              We publish patient photographs and before-and-after comparisons only with documented
+              patient consent.
             </p>
           </div>
         </div>

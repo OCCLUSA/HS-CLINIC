@@ -5,6 +5,8 @@
  * the hardcoded defaults are used so the site never breaks.
  */
 import { useSanityQuery, useSanityImage } from '@/hooks/useSanity';
+import clinic from '@/data/clinic.json';
+import { CLINIC_ADDRESS } from '@/lib/seo';
 import { urlFor } from '@/lib/sanityClient';
 import type {
   SanityHero,
@@ -128,7 +130,7 @@ const DEFAULT_SERVICES: CmsService[] = [
   {
     _id: 'default-3',
     title: 'Jaw Movement Records',
-    description: 'Jaw tracking records movement patterns for clinician review and does not diagnose alone.',
+    description: 'Jaw tracking records how the jaw moves during an assessment.',
     icon: 'Scan',
   },
   {
@@ -501,11 +503,11 @@ export interface CmsSiteSettings {
 }
 
 const DEFAULT_SETTINGS: CmsSiteSettings = {
-  clinicName: 'HS Clinic',
-  phone: '+201101010599',
-  whatsapp: '+201101010599',
+  clinicName: clinic.name,
+  phone: clinic.bookingPhone,
+  whatsapp: clinic.bookingPhone,
   email: 'clinic@drhaithamsharshar.com',
-  address: '8/63, 10th District, Zahraa El Maadi, Cairo, Egypt',
+  address: CLINIC_ADDRESS,
   socialLinks: [
     { platform: 'facebook', url: 'https://www.facebook.com/dentistdrhaithamsharshar/' },
     { platform: 'instagram', url: 'https://www.instagram.com/hsdental2025/' },
@@ -527,21 +529,22 @@ export function useSiteSettings() {
   };
   const { data, loading, error } = useSanityQuery<ApprovedSiteSettings[]>(
     `*[_type == "siteSettings"][0...1] {
-      clinicName, phone, whatsapp, email, address, socialLinks, workingHours,
+      whatsapp, email, socialLinks, workingHours,
       seoTitle, seoDescription, ogImage, ogImageAlt, geoLat, geoLng,
       ownerApproved, ogImageRightsConfirmed, ogImagePublicationApproved
     }`
   );
   const candidate = data?.[0];
   const doc = candidate?.ownerApproved === true ? candidate : undefined;
+  const ogImageAlt = doc?.ogImageAlt?.trim() ?? '';
   const canPublishOgImage =
-    doc?.ogImageRightsConfirmed === true && doc.ogImagePublicationApproved === true;
+    doc?.ogImageRightsConfirmed === true && doc.ogImagePublicationApproved === true && ogImageAlt !== '';
   const settings: CmsSiteSettings = {
-    clinicName: doc?.clinicName ?? DEFAULT_SETTINGS.clinicName,
-    phone: doc?.phone ?? DEFAULT_SETTINGS.phone,
-    whatsapp: doc?.whatsapp ?? DEFAULT_SETTINGS.whatsapp,
+    clinicName: DEFAULT_SETTINGS.clinicName,
+    phone: DEFAULT_SETTINGS.phone,
+    whatsapp: DEFAULT_SETTINGS.whatsapp,
     email: doc?.email ?? DEFAULT_SETTINGS.email,
-    address: doc?.address ?? DEFAULT_SETTINGS.address,
+    address: DEFAULT_SETTINGS.address,
     socialLinks: (() => {
       const cms = doc?.socialLinks ?? [];
       const canonical: Record<string, string> = {
@@ -564,7 +567,7 @@ export function useSiteSettings() {
     seoTitle: doc?.seoTitle ?? '',
     seoDescription: doc?.seoDescription ?? '',
     ogImage: canPublishOgImage ? (doc?.ogImage ?? null) : null,
-    ogImageAlt: canPublishOgImage ? (doc?.ogImageAlt ?? '') : '',
+    ogImageAlt: canPublishOgImage ? ogImageAlt : '',
     geoLat: doc?.geoLat ?? 30.0511,
     geoLng: doc?.geoLng ?? 31.3656,
   };
@@ -588,7 +591,7 @@ const DEFAULT_ABOUT_SETTINGS = {
     },
     {
       title: 'Records in context',
-      description: 'No scan, device, or digital record is interpreted as a diagnosis by itself.',
+      description: 'Relevant scans and records are reviewed alongside the examination.',
       iconName: 'GraduationCap',
     },
     {
@@ -664,7 +667,7 @@ const DEFAULT_TECH_SETTINGS = {
     },
     {
       title: 'Joint Screening Records',
-      description: 'Vibration records are adjunct information and do not diagnose a joint disorder alone.',
+      description: 'These sensors record vibrations as the jaw joint moves.',
       iconName: 'Laptop',
     },
   ],
@@ -1049,8 +1052,8 @@ export function useBeforeAfterCases() {
         Boolean(caseItem.afterImage)
     )
     .map((caseItem) => ({
-      before: urlFor(caseItem.beforeImage!).auto('format').width(940).url(),
-      after: urlFor(caseItem.afterImage!).auto('format').width(940).url(),
+      before: urlFor(caseItem.beforeImage!).width(940).url(),
+      after: urlFor(caseItem.afterImage!).width(940).url(),
       label: caseItem.label,
       treatment: caseItem.treatment ?? '',
     }));
@@ -1282,7 +1285,7 @@ const PILLAR_DEFAULTS: Record<string, ServicePillarData> = {
       {
         name: 'Surface muscle activity records',
         description:
-          'Electrical activity can be recorded as screening information and does not diagnose a disorder alone.',
+          'Surface sensors record electrical activity in the chewing muscles during assessment.',
       },
       {
         name: 'Bite contact records',

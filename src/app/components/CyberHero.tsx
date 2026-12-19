@@ -1,30 +1,33 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight, CalendarCheck, ClipboardCheck, ScanLine, Stethoscope } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useHero, useSanityImage } from '@/hooks/useCmsData';
+import { assessmentPath, referralPath } from '@/data/complex-case';
 
 export function CyberHero() {
+  const reduceMotion = useReducedMotion() === true;
   const hero = useHero();
   const bgUrl = useSanityImage(hero.backgroundImage, 1920);
   const bgUrlSmall = useSanityImage(hero.backgroundImage, 768);
   const bgUrlMedium = useSanityImage(hero.backgroundImage, 1280);
 
-  // Split title into two lines for the gradient effect — first word is white, rest is gold
-  const titleWords = hero.title.split(' ');
-  const firstLine = titleWords.slice(0, 2).join(' ');
-  const secondLine = titleWords.slice(2).join(' ');
-
   return (
-    <section className="bg-dark-950 relative flex min-h-screen items-center justify-center overflow-hidden">
+    <section className="bg-dark-950 relative flex min-h-[calc(100svh-5rem)] items-center justify-center overflow-hidden py-12 sm:py-20">
       {/* CMS background image (if set) */}
       {bgUrl && (
-        <img
+        <motion.img
           src={bgUrl}
           srcSet={`${bgUrlSmall} 768w, ${bgUrlMedium} 1280w, ${bgUrl} 1920w`}
           sizes="100vw"
           alt={hero.backgroundImageAlt}
+          width="1920"
+          height="1072"
           className="absolute inset-0 h-full w-full object-cover opacity-30"
+          initial={reduceMotion ? false : { scale: 1.025 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: reduceMotion ? 0 : 2.4, ease: 'easeOut' }}
           loading="eager"
-          fetchPriority="high"
+          {...{ fetchpriority: 'high' }}
           decoding="async"
         />
       )}
@@ -37,59 +40,63 @@ export function CyberHero() {
         <div className="border-gold-400/30 bg-gold-400/10 text-gold-400 mb-8 inline-flex items-center gap-2 rounded-full border px-4 py-2">
           <Stethoscope className="h-4 w-4" />
           <span className="text-sm font-medium">
-            Dental implants, smile design, and bite care in Cairo
+            Dental implants · Digital bite analysis · Full mouth rehabilitation
           </span>
         </div>
 
-        <h1 className="mb-8 font-serif text-5xl font-bold tracking-tight md:text-7xl lg:text-8xl">
-          <span className="block text-white">{firstLine}</span>
-          {' '}
-          <span className="from-gold-300 via-gold-400 bg-gradient-to-r to-white bg-clip-text text-transparent">
-            {secondLine}
+        <h1 className="mb-5 font-serif text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">
+          <span className="block text-white">Complex Dental</span>{' '}
+          <span className="text-gold-300">
+            Rehabilitation in Cairo
           </span>
         </h1>
 
-        <p className="mx-auto mb-12 max-w-3xl text-xl leading-relaxed font-normal text-gray-300 md:text-2xl">
-          {hero.subtitle}
+        <p className="mx-auto mb-7 max-w-2xl text-lg leading-relaxed text-gray-300 sm:text-xl">
+          Dr. Haitham Sharshar examines your teeth, gums and bite together. Get a second opinion on what can be saved, restored or replaced.
         </p>
 
-        <div className="flex flex-wrap justify-center gap-6">
+        <div className="flex flex-wrap justify-center gap-3">
           <Link
-            to={hero.ctaLink}
-            className="group bg-gold-400 text-dark-950 relative overflow-hidden rounded-lg px-8 py-4 font-bold transition-all hover:scale-[1.03] hover:shadow-[0_0_40px_rgba(212,175,55,0.5)] motion-reduce:transform-none motion-reduce:transition-none"
+            to={assessmentPath}
+            className="bg-gold-400 text-dark-950 inline-flex min-h-12 items-center gap-2 rounded-lg px-6 py-3 font-bold hover:bg-white"
           >
-            <div className="absolute inset-0 translate-y-full bg-white/40 transition-transform duration-300 group-hover:translate-y-0" />
-            <span className="relative flex items-center gap-2">
-              {hero.ctaText} <ChevronRight className="h-5 w-5" />
-            </span>
+            Request a case assessment <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </Link>
+          <Link to={referralPath} className="border-gold-400/30 text-gold-300 inline-flex min-h-12 items-center rounded-lg border px-6 py-3 font-semibold hover:bg-white/10">
+            Refer a case
+          </Link>
+        </div>
 
+        <div className="mt-3 flex flex-wrap justify-center gap-x-6 text-sm">
+          <Link to={hero.ctaLink} className="inline-flex min-h-11 items-center gap-2 text-gray-300 underline underline-offset-4 hover:text-white">
+            {hero.ctaText}
+          </Link>
           <Link
             to="/technology"
-            className="border-gold-400/30 hover:bg-gold-400/10 group flex items-center gap-2 rounded-lg border px-8 py-4 text-white transition-all"
+            className="inline-flex min-h-11 items-center gap-2 text-gray-300 underline underline-offset-4 hover:text-white"
           >
-            <ScanLine className="text-gold-400 group-hover:text-gold-300 h-5 w-5 transition-colors" />
+            <ScanLine className="text-gold-400 h-4 w-4" aria-hidden="true" />
             See clinic technology
           </Link>
         </div>
       </div>
 
       {/* Floating Elements */}
-      <div className="pointer-events-none absolute top-1/4 left-4 hidden scale-[0.85] animate-float md:block lg:left-10 lg:scale-100 motion-reduce:animate-none">
+      <div className="animate-float pointer-events-none absolute top-1/4 left-4 hidden scale-[0.85] motion-reduce:animate-none xl:left-10 xl:block xl:scale-100">
         <div className="glass-card border-gold-400 border-l-4 p-4">
           <div className="text-gold-400 mb-1 text-xs font-semibold">Before you travel</div>
           <div className="flex items-center gap-2 text-lg font-bold text-white">
-            <ClipboardCheck className="h-5 w-5 text-gold-400" />
+            <ClipboardCheck className="text-gold-400 h-5 w-5" />
             Records review
           </div>
         </div>
       </div>
 
-      <div className="pointer-events-none absolute right-4 bottom-1/4 hidden scale-[0.85] animate-float md:block lg:right-10 lg:scale-100 motion-reduce:animate-none">
+      <div className="animate-float pointer-events-none absolute right-4 bottom-1/4 hidden scale-[0.85] motion-reduce:animate-none xl:right-10 xl:block xl:scale-100">
         <div className="glass-card border-gold-500 border-r-4 p-4">
           <div className="text-gold-500 mb-1 text-xs font-semibold">First step</div>
           <div className="flex items-center gap-2 text-lg font-bold text-white">
-            <CalendarCheck className="h-5 w-5 text-gold-500" />
+            <CalendarCheck className="text-gold-500 h-5 w-5" />
             Book consultation
           </div>
         </div>

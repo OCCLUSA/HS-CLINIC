@@ -15,6 +15,8 @@ describe('growth route and search wiring', () => {
       path: string;
       indexable: boolean;
       sitemap: boolean;
+      prerender: boolean;
+      lastmod?: string;
     }>;
     const paths = routes.map((route) => route.path);
 
@@ -27,8 +29,28 @@ describe('growth route and search wiring', () => {
         '/dental-tourism/qatar',
         '/dental-tourism/oman',
         '/dental-tourism/bahrain',
+        '/services/full-mouth-rehabilitation',
+        '/services/neuro-bite-splint',
+        '/services/second-opinion',
+        '/ar/services/second-opinion',
+        '/refer-a-patient',
+        '/ar/refer-a-patient',
+        '/ar/dental-tourism/saudi-arabia',
       ])
     );
+    expect(routes.filter((route) => route.prerender)).toHaveLength(57);
+    expect(routes.filter((route) => route.sitemap)).toHaveLength(55);
+    expect(routes.find((route) => route.path === '/services/neuro-bite-splint')).toMatchObject({
+      indexable: true,
+      sitemap: true,
+      prerender: true,
+    });
+    expect(routes.find((route) => route.path === '/services/full-mouth-rehabilitation')).toMatchObject({
+      indexable: true,
+      sitemap: true,
+      prerender: true,
+      lastmod: '2026-07-19',
+    });
     expect(routes.find((route) => route.path === '/gallery')).toMatchObject({
       indexable: true,
       sitemap: true,
@@ -82,6 +104,9 @@ describe('growth route and search wiring', () => {
     expect(llms).toContain('/dental-tourism/qatar');
     expect(llms).toContain('/dental-tourism/oman');
     expect(llms).toContain('/dental-tourism/bahrain');
+    expect(llms).toContain(
+      '[Complex Full Mouth Rehabilitation](https://drhaithamsharshar.com/services/full-mouth-rehabilitation)'
+    );
     expect(llms).not.toMatch(/certified specialists|full quality control|instant corrections/i);
   });
 
@@ -120,10 +145,10 @@ describe('growth route and search wiring', () => {
     const sitemap = read('scripts/generate-sitemap.mjs');
     const prerender = read('scripts/prerender.mjs');
 
-    for (const source of [sitemap, prerender]) {
-      expect(source).toContain('ownerApproved == true');
-      expect(source).toContain('clinicianCopyApproved == true');
-    }
+    expect(sitemap).toContain('ownerApproved == true');
+    expect(sitemap).toContain('clinicianCopyApproved == true');
+    expect(prerender).toContain("getPrerenderRoutes(fs.readFileSync(path.join(distDir, 'sitemap.xml')");
+    expect(prerender).not.toContain('sanityClient.fetch');
   });
 
   it('keeps approved dynamic service pages records first and schema bounded', () => {
@@ -142,9 +167,11 @@ describe('growth route and search wiring', () => {
     }
 
     const checklist = read('docs/search-console-indexing-checklist.md');
-    expect(checklist).not.toMatch(
-      /https:\/\/drhaithamsharshar\.com\/(?!`)(?:[^`\r\n]+)\/`/
-    );
+    const priorityUrls = checklist.match(/^- `https:\/\/drhaithamsharshar\.com\/[^\r\n`]*`$/gm) ?? [];
+    expect(priorityUrls.length).toBeGreaterThan(0);
+    for (const item of priorityUrls) {
+      expect(item).toMatch(/\/`$/);
+    }
   });
 
   it('uses visible clinic names in schema and keeps page-loading status audible', () => {
@@ -152,8 +179,9 @@ describe('growth route and search wiring', () => {
     const regional = read('src/app/pages/tourism/RegionalTourismPage.tsx');
     const routes = read('src/app/routes.tsx');
 
-    expect(seo).toContain("name: 'HS Clinic'");
-    expect(regional).toContain("name: 'HS Clinic'");
+    expect(seo).toContain('export const CLINIC_NAME = clinic.name');
+    expect(seo).toContain('name: CLINIC_NAME');
+    expect(regional).toContain('provider: buildClinicEntity()');
     expect(routes).toContain('role="status"');
     expect(routes).toContain('aria-live="polite"');
     expect(routes).toContain('Loading page');

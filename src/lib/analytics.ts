@@ -11,7 +11,10 @@ type TrackingParams = Record<string, string | number | boolean | undefined>;
 function trackEvent(eventName: string, params: TrackingParams = {}) {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
 
+  // Only classify the referring service. Never copy URLs or patient text into event labels.
+  const fromChatGPT = /^https:\/\/(?:chatgpt\.com|chat\.openai\.com)\//i.test(document.referrer);
   window.gtag('event', eventName, {
+    ...(fromChatGPT ? { referral_channel: 'chatgpt' } : {}),
     event_category: 'patient_contact',
     ...params,
   });

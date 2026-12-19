@@ -17,11 +17,12 @@ import {
   DEFAULT_OG_IMAGE,
   SEO,
   SITE_NAME,
-  SITE_URL,
   TOURISM_EDUCATION_LINKS,
   buildBreadcrumbJsonLd,
+  buildClinicEntity,
   buildDentalTourismHreflangTags,
   buildFaqJsonLd,
+  buildHreflangTags,
 } from '@/lib/seo';
 
 type RegionalPage = {
@@ -422,18 +423,7 @@ function buildRegionalJsonLd(page: RegionalPage) {
     description: seo.description,
     url: seo.canonical,
     inLanguage: 'en',
-    provider: {
-      '@type': 'Dentist',
-      name: 'HS Clinic',
-      url: SITE_URL,
-      telephone: '+201101010599',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: '8/63, 10th District, Zahraa El Maadi',
-        addressLocality: 'Cairo',
-        addressCountry: 'EG',
-      },
-    },
+    provider: buildClinicEntity(),
   };
 }
 
@@ -492,7 +482,7 @@ export default function RegionalTourismPage() {
         <meta name="robots" content="index,follow,max-image-preview:large" />
         <meta name="geo.region" content="EG-C" />
         <meta name="geo.placename" content={`Cairo dental clinic for ${page.regionName}`} />
-        {buildDentalTourismHreflangTags(seo.canonical).map((tag) => (
+        {(page.slug === 'saudi-arabia' ? buildHreflangTags(seo.canonical) : buildDentalTourismHreflangTags(seo.canonical)).map((tag) => (
           <link key={tag.hrefLang} rel={tag.rel} hrefLang={tag.hrefLang} href={tag.href} />
         ))}
         <script type="application/ld+json">{JSON.stringify(regionalJsonLd)}</script>
@@ -544,6 +534,11 @@ export default function RegionalTourismPage() {
                 <ArrowRight className="h-5 w-5" />
               </Link>
             </div>
+            {page.slug === 'saudi-arabia' && (
+              <Link to="/ar/dental-tourism/saudi-arabia/" hrefLang="ar" lang="ar-EG" dir="rtl" className="text-gold-300 mt-3 inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">
+                رتّب زيارة أسنان للقاهرة من السعودية بالعربي
+              </Link>
+            )}
           </div>
 
           <aside className="border-gold-400/20 bg-dark-900/80 rounded-2xl border p-6 shadow-2xl shadow-black/30">

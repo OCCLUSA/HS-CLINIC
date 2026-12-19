@@ -37,17 +37,43 @@ const PATIENT_GUIDES: Array<{
   icon: LucideIcon;
 }> = [
   {
-    title: 'Dental Implant Records Guide',
+    title: 'Dental Implant Planning',
     description:
-      'What existing images, health details, and treatment notes may help a clinician prepare questions before examination.',
+      'How examination, appropriate diagnostics, anatomy, remaining teeth, gums, bite, hygiene, risks, and maintenance shape an implant discussion.',
     path: '/services/dental-implants',
     icon: Stethoscope,
   },
   {
-    title: 'TMJ and Bite Screening Guide',
+    title: 'Gum Disease and Periodontal Treatment',
+    description: 'When to get bleeding gums checked, what the dentist looks for, and how gum treatment and maintenance are planned.',
+    path: '/services/periodontal-treatment/',
+    icon: Stethoscope,
+  },
+  {
+    title: 'Porcelain Veneers and Esthetic Restorations',
+    description: 'How veneers and crowns differ, which alternatives to ask about, and what to know about preparation and ongoing care.',
+    path: '/services/porcelain-veneers/',
+    icon: Smile,
+  },
+  {
+    title: 'Complex Full Mouth Rehabilitation',
+    description:
+      'How preserving suitable teeth, restoring damaged teeth, and replacing missing teeth may be considered together after examination.',
+    path: '/services/full-mouth-rehabilitation',
+    icon: BrainCircuit,
+  },
+  {
+    title: 'Jaw Pain and TMD Assessment',
     description:
       'How symptom history and existing records support clinician screening without diagnosing TMD or proving causation.',
     path: '/services/tmj-tmd-treatment',
+    icon: Shield,
+  },
+  {
+    title: 'Customized Neuro-Bite Splint',
+    description:
+      'What a custom-fitted occlusal splint is, when it may be considered, and what fitting and follow-up involve.',
+    path: '/services/neuro-bite-splint',
     icon: Shield,
   },
   {
@@ -58,9 +84,9 @@ const PATIENT_GUIDES: Array<{
     icon: Smile,
   },
   {
-    title: 'Full Arch Records Guide',
+    title: 'Full Arch Implant Rehabilitation',
     description:
-      'How existing images, denture details, and health information can prepare questions before clinician review.',
+      'How remaining teeth, gums, bone, bite, smile, speech, hygiene, healing, and maintenance inform a full-arch discussion.',
     path: '/services/full-arch-rehabilitation',
     icon: Scan,
   },
@@ -77,7 +103,7 @@ export function Services() {
   const itemList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Dental services and records reviewed at HS Clinic',
+    name: 'Dental services and treatment planning at HS Clinic',
     itemListElement: [
       ...PATIENT_GUIDES.map((guide, index) => ({
         '@type': 'ListItem',
@@ -127,21 +153,19 @@ export function Services() {
           <Link to="/" className="transition-colors hover:text-amber-300">
             Home
           </Link>
-          <span aria-hidden="true" className="px-2">/</span>
+          <span aria-hidden="true" className="px-2">
+            /
+          </span>
           <span className="text-amber-300">Services</span>
         </nav>
 
         <header className="cinematic-hairline mx-auto mb-16 max-w-4xl text-center">
-          <p className="mb-4 font-mono text-sm tracking-[0.28em] text-amber-300 uppercase">
-            Clinician review required
-          </p>
           <h1 className="font-serif text-4xl font-bold tracking-tight text-white md:text-6xl">
-            Dental Services and Records Review
+            Dental Services and Treatment Planning
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-gray-300">
-            Dental records, symptoms, examination findings, and patient priorities are reviewed
-            together. No device, scan, or online page makes a diagnosis or treatment decision by
-            itself.
+            Examination findings, appropriate records, health information, and patient priorities
+            are reviewed together before treatment options are discussed.
           </p>
         </header>
 
@@ -224,7 +248,10 @@ export function Services() {
           </h2>
           <ol className="grid gap-6 md:grid-cols-4">
             {pageSettings.processSteps.map((step) => (
-              <li key={`${step.step}-${step.title}`} className="rounded-2xl border border-white/10 p-6">
+              <li
+                key={`${step.step}-${step.title}`}
+                className="rounded-2xl border border-white/10 p-6"
+              >
                 <span className="font-mono text-sm text-amber-300">{step.step}</span>
                 <h3 className="mt-4 text-lg font-semibold text-white">{step.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-gray-400">{step.description}</p>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ServiceRecordsFirstPage } from '@/app/components/services/ServiceRecordsFirstPage';
 import type { ServiceRecordsFirstContent } from '@/app/components/services/ServiceRecordsFirstPage';
 import { SEO } from '@/lib/seo';
@@ -37,7 +38,7 @@ const content: ServiceRecordsFirstContent = {
     {
       question: 'Can bite data prove what caused my symptoms?',
       answer:
-        'No. Bite data alone does not prove causation, and occlusion alone cannot establish why a symptom developed. Clinician review is required.',
+        'No. Your clinician considers the symptom history and examination findings when assessing what may be contributing.',
     },
     {
       question: 'Is an online records review a treatment recommendation?',
@@ -48,5 +49,27 @@ const content: ServiceRecordsFirstContent = {
 };
 
 export default function TmdTreatment() {
-  return <ServiceRecordsFirstPage content={content} />;
+  return (
+    <ServiceRecordsFirstPage content={content}>
+      <section aria-labelledby="conservative-tmd-care" className="max-w-3xl pb-6">
+        <h2 id="conservative-tmd-care" className="font-serif text-3xl">
+          Conservative care for jaw pain and TMD
+        </h2>
+        <p className="mt-4 leading-7 text-gray-300">
+          The examination helps guide a discussion about options such as jaw exercises, changes to
+          clenching and other habits, physical therapy and behavioural support. Some patients may
+          also be offered a splint. Care starts with options that avoid lasting changes to the teeth
+          or bite. Treatments that make lasting changes require careful justification.
+        </p>
+        <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-gold-300">
+          <Link to="/services/neuro-bite-splint" className="underline underline-offset-4 hover:text-white">
+            Learn about the customized Neuro-Bite splint
+          </Link>
+          <a href="https://www.nidcr.nih.gov/health-info/tmd" className="underline underline-offset-4 hover:text-white">
+            NIDCR guidance on TMD
+          </a>
+        </p>
+      </section>
+    </ServiceRecordsFirstPage>
+  );
 }

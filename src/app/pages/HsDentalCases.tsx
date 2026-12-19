@@ -1,6 +1,8 @@
-import { FileCheck2, LockKeyhole, MessageCircle, ShieldCheck } from 'lucide-react';
+import { ArrowRight, FileCheck2, LockKeyhole, MessageCircle, ShieldCheck } from 'lucide-react';
+import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { assessmentPath } from '@/data/complex-case';
 import { buildHreflangTags, DEFAULT_OG_IMAGE, SEO, SITE_NAME, SITE_URL } from '@/lib/seo';
 import {
   CaseComparisonSlider,
@@ -177,7 +179,6 @@ const gallerySchema = {
   name: 'HS Dental Cases',
   description: SEO.gallery.description,
   url: SEO.gallery.canonical,
-  numberOfItems: publishedCases.length,
   associatedMedia: publishedCases.flatMap((caseItem) => [
     {
       '@type': 'ImageObject',
@@ -207,6 +208,25 @@ const breadcrumbSchema = {
 };
 
 export function HsDentalCases() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!location.hash.startsWith('#case-')) return;
+
+    const targetId = decodeURIComponent(location.hash.slice(1));
+    let frame = 0;
+    const timer = window.setTimeout(() => {
+      frame = window.requestAnimationFrame(() => {
+        document.getElementById(targetId)?.scrollIntoView({ block: 'start', behavior: 'auto' });
+      });
+    }, 0);
+
+    return () => {
+      window.clearTimeout(timer);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [location.hash]);
+
   return (
     <div className="bg-dark-950 min-h-screen overflow-hidden text-white">
       <Helmet>
@@ -236,7 +256,7 @@ export function HsDentalCases() {
         <div className="absolute inset-0 bg-[linear-gradient(rgba(197,165,90,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(197,165,90,0.04)_1px,transparent_1px)] bg-[size:3rem_3rem]" />
         <div className="bg-gold-400/10 absolute top-0 left-1/2 h-80 w-[42rem] max-w-full -translate-x-1/2 rounded-full blur-[140px]" />
         <div className="relative mx-auto max-w-4xl">
-          <p className="cinematic-hairline text-gold-300 inline-block text-sm font-semibold uppercase tracking-[0.28em]">
+          <p className="cinematic-hairline text-gold-300 inline-block text-sm font-semibold tracking-[0.28em] uppercase">
             Consent before display
           </p>
           <h1 className="mt-5 font-serif text-5xl font-bold md:text-7xl">HS Dental Cases</h1>
@@ -247,13 +267,38 @@ export function HsDentalCases() {
         </div>
       </section>
 
-      {publishedCases.length > 0 && (
-        <section className="px-4 pb-20 sm:px-6 lg:px-8" aria-label="Approved dental cases">
-          <div className="mx-auto grid max-w-[620px] gap-10">
-            {publishedCases.map((caseItem) => (
-              <CaseComparisonSlider key={caseItem.id} {...caseItem} />
+      <section className="px-4 pb-16 sm:px-6 lg:px-8" aria-labelledby="case-evidence-guides">
+        <div className="border-gold-400/20 bg-gold-400/[0.04] mx-auto max-w-5xl rounded-3xl border p-7 sm:p-10">
+          <h2 id="case-evidence-guides" className="font-serif text-3xl">
+            Use Case Photographs as Documentation
+          </h2>
+          <p className="mt-4 max-w-3xl leading-7 text-gray-300">
+            These photographs show an individual appearance before and after documented care. They
+            do not show the complete examination, diagnostics, alternatives, risks, maintenance, or
+            whether a similar option is appropriate for another patient.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            {[
+              ['See an example of a written assessment', assessmentPath + '#summary'],
+              ['Dental Implant Planning', '/services/dental-implants'],
+              ['Complex Full Mouth Rehabilitation', '/services/full-mouth-rehabilitation'],
+              ['Full Arch Implant Rehabilitation', '/services/full-arch-rehabilitation'],
+            ].map(([label, path]) => (
+              <Link
+                key={path}
+                to={path}
+                className="text-gold-300 border-gold-400/30 inline-flex min-h-11 items-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold hover:border-white/40 hover:text-white"
+              >
+                {label} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {publishedCases.length > 0 && (
+        <section className="px-4 pb-20 sm:px-6 lg:px-8" aria-label="Approved dental cases">
+          <CaseLibrary />
         </section>
       )}
 
@@ -264,22 +309,25 @@ export function HsDentalCases() {
               {
                 icon: LockKeyhole,
                 title: 'Publication consent',
-                text: 'No patient case is published without owner-confirmed consent and publication rights.',
+                text: 'We publish case photographs only with documented patient consent and permission to use the images.',
               },
               {
                 icon: FileCheck2,
                 title: 'Clinical context',
-                text: 'Captions must describe the visible treatment journey without diagnosis claims or guarantees.',
+                text: 'Captions describe the photographs. Your own treatment options depend on an examination.',
               },
               {
                 icon: ShieldCheck,
                 title: 'Unaltered comparison',
-                text: 'Clinical photographs will not be reshaped, recoloured, retouched, or generatively changed.',
+                text: 'The photographs are shown without reshaping, recolouring or retouching.',
               },
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <article key={item.title} className="cinematic-card rounded-2xl border border-white/10 bg-black/20 p-6">
+                <article
+                  key={item.title}
+                  className="cinematic-card rounded-2xl border border-white/10 bg-black/20 p-6"
+                >
                   <Icon className="text-gold-400 h-7 w-7" />
                   <h2 className="mt-4 font-serif text-xl text-white">{item.title}</h2>
                   <p className="mt-3 text-sm leading-6 text-gray-400">{item.text}</p>
@@ -294,7 +342,7 @@ export function HsDentalCases() {
               diagnosis, treatment recommendation, or promise of a similar result.
             </p>
             <Link
-              to="/send-your-records"
+              to="/send-your-records?source=cases"
               className="bg-gold-400 text-dark-950 mt-6 inline-flex min-h-12 items-center gap-3 rounded-xl px-6 py-3 font-bold transition duration-200 hover:bg-white active:scale-[0.98]"
             >
               <MessageCircle className="h-5 w-5" />
@@ -303,6 +351,36 @@ export function HsDentalCases() {
           </div>
         </div>
       </section>
+    </div>
+  );
+}
+
+export function CaseLibrary({ arabic = false }: { arabic?: boolean }) {
+  const topics = arabic ? [
+    ['إيه اللي ممكن نحافظ عليه؟', 'save-teeth-or-implants'],
+    ['إزاي نقيّم العضّة؟', 'digital-bite-assessment'],
+    ['إيه اللي محتاج متابعة بعد التركيب؟', 'problems-after-dental-treatment'],
+  ] : [
+    ['Which teeth could be preserved?', 'save-teeth-or-implants'],
+    ['How is the bite assessed?', 'digital-bite-assessment'],
+    ['What should I report after treatment?', 'problems-after-dental-treatment'],
+  ];
+  return (
+    <div className="mx-auto grid max-w-[620px] gap-10">
+      <nav aria-label={arabic ? 'أسئلة قبل مقارنة الصور' : 'Questions before comparing photos'}>
+        <h2 className="mb-3 text-xl font-semibold">{arabic ? '٣ أسئلة الصور لوحدها ما تجاوبش عليها' : 'Three questions photos alone cannot answer'}</h2>
+        {topics.map(([label, slug]) => (
+          <Link key={slug} className="block py-3 text-gold-300 underline underline-offset-4"
+            to={`${arabic ? '/ar' : ''}/services/${slug}/`}>{label}</Link>
+        ))}
+      </nav>
+      {publishedCases.map(caseItem => (
+        <div key={caseItem.id} id={`case-${caseItem.id}`} className="scroll-mt-28">
+          <CaseComparisonSlider {...caseItem} arabic={arabic}
+            caseTitle={arabic ? `الحالة ${caseItem.id}` : caseItem.caseTitle}
+            caption={arabic ? 'مقارنة معتمدة لصور قبل العلاج وبعده من غير تعديل. خطة العلاج والنتيجة تخصّ الحالة دي.' : caseItem.caption} />
+        </div>
+      ))}
     </div>
   );
 }

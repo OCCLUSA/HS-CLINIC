@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
+import clinic from '@/data/clinic.json';
 import {
+  CLINIC_ADDRESS,
   DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_ALT,
   SEO,
   SITE_NAME,
   buildHreflangTags,
@@ -10,18 +13,16 @@ import {
 } from '@/lib/seo';
 import { SectionHeader } from '@/app/components/ui/SectionHeader';
 import { useSanityImage, useSiteSettings } from '@/hooks/useCmsData';
-import { trackWhatsAppClick } from '@/lib/analytics';
-
-const MAP_EMBED_URL =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3456.0!2d31.3139!3d29.9628!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnCsDU3JzQ2LjEiTiAzMcKwMTgnNTAuMCJF!5e0!3m2!1sen!2seg!4v1';
+import { trackPhoneClick, trackWhatsAppClick } from '@/lib/analytics';
 
 export function SafeContact() {
   const [mapLoaded, setMapLoaded] = useState(false);
   const { settings } = useSiteSettings();
-  const ogImageUrl = useSanityImage(settings.ogImage, 1200) || DEFAULT_OG_IMAGE;
-  const jsonLd = buildLocalBusinessJsonLd(settings);
-  const phoneDigits = settings.phone.replace(/[^0-9+]/g, '');
-  const whatsappDigits = (settings.whatsapp || settings.phone).replace(/[^0-9]/g, '');
+  const cmsOgImageUrl = useSanityImage(settings.ogImage, 1200);
+  const ogImageUrl = cmsOgImageUrl || DEFAULT_OG_IMAGE;
+  const ogImageAlt = cmsOgImageUrl ? settings.ogImageAlt : DEFAULT_OG_IMAGE_ALT;
+  const jsonLd = buildLocalBusinessJsonLd();
+  const whatsappDigits = clinic.bookingPhone.replace(/[^0-9]/g, '');
   const whatsappHref = `https://api.whatsapp.com/send/?phone=${whatsappDigits}&text=${encodeURIComponent(
     'Hello HS Clinic. I would like to arrange a dental consultation. Please tell me which records may be relevant and how you currently receive them.'
   )}`;
@@ -30,8 +31,8 @@ export function SafeContact() {
     {
       icon: Phone,
       title: 'Clinic phone',
-      detail: settings.phone,
-      href: `tel:${phoneDigits}`,
+      detail: clinic.bookingPhone,
+      href: `tel:${clinic.bookingPhone}`,
     },
     {
       icon: Mail,
@@ -42,12 +43,13 @@ export function SafeContact() {
     {
       icon: MapPin,
       title: 'Clinic address',
-      detail: settings.address,
+      detail: CLINIC_ADDRESS,
+      note: clinic.entrance,
     },
     {
       icon: Clock,
       title: 'Opening hours',
-      detail: settings.workingHours.replaceAll('|', ' · '),
+      detail: settings.workingHours.replace(/\|/g, ' · '),
     },
   ];
 
@@ -65,13 +67,14 @@ export function SafeContact() {
         <meta property="og:description" content={SEO.contact.description} />
         <meta property="og:url" content={SEO.contact.canonical} />
         <meta property="og:image" content={ogImageUrl} />
-        <meta property="og:image:alt" content="Dr. Haitham Sharshar dental clinic in Cairo" />
+        <meta property="og:image:alt" content={ogImageAlt} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE_NAME} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={SEO.contact.title} />
         <meta name="twitter:description" content={SEO.contact.description} />
         <meta name="twitter:image" content={ogImageUrl} />
+        <meta name="twitter:image:alt" content={ogImageAlt} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
@@ -123,6 +126,7 @@ export function SafeContact() {
                   <span>
                     <span className="block font-semibold text-white">{item.title}</span>
                     <span className="mt-1 block text-sm leading-6 text-gray-400">{item.detail}</span>
+                    {item.note && <span className="block text-sm leading-6 text-gray-400">{item.note}</span>}
                   </span>
                 </>
               );
@@ -131,6 +135,7 @@ export function SafeContact() {
                 <a
                   key={item.title}
                   href={item.href}
+                  onClick={item.href.startsWith('tel:') ? () => trackPhoneClick('contact_en') : undefined}
                   className="hover:border-gold-400/30 flex gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition"
                 >
                   {content}
@@ -150,13 +155,13 @@ export function SafeContact() {
         <section className="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
           {mapLoaded ? (
             <iframe
-              src={MAP_EMBED_URL}
+              src={clinic.mapsEmbedUrl}
               width="100%"
               height="360"
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
               title="HS Clinic location in Zahraa El Maadi, Cairo"
               className="block w-full"
             />
@@ -165,7 +170,7 @@ export function SafeContact() {
               <MapPin className="text-gold-400 h-8 w-8" />
               <h2 className="mt-4 font-serif text-2xl text-white">View the clinic location</h2>
               <p className="mt-3 max-w-lg text-sm leading-6 text-gray-400">
-                Google Maps is not contacted until you choose to load the map.
+                The embedded map loads when you choose to view it.
               </p>
               <button
                 type="button"
@@ -176,6 +181,16 @@ export function SafeContact() {
               </button>
             </div>
           )}
+          <div className="border-t border-white/10 px-6 py-3 text-center">
+            <a
+              className="inline-flex min-h-11 items-center gap-2 font-semibold text-gold-300 underline underline-offset-4 hover:text-white"
+              href={clinic.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in Google Maps <ExternalLink aria-hidden="true" className="h-4 w-4" />
+            </a>
+          </div>
         </section>
       </div>
     </div>

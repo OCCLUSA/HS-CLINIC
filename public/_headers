@@ -16,6 +16,12 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/studio
+  X-Robots-Tag: noindex, nofollow
+
+/studio/*
+  X-Robots-Tag: noindex, nofollow
+
 # Security headers
 /*
   X-Frame-Options: DENY

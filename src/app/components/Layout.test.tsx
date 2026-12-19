@@ -15,6 +15,11 @@ function renderLayout() {
 }
 
 describe('Layout', () => {
+  const serviceLinks = [
+    ['Dental Implant Planning', '/services/dental-implants'],
+    ['Complex Full Mouth Rehabilitation', '/services/full-mouth-rehabilitation'],
+    ['Full Arch Implant Rehabilitation', '/services/full-arch-rehabilitation'],
+  ] as const;
   const internationalPatientLinks = [
     ['Start with your records', '/send-your-records'],
     ['Patient journey', '/dental-tourism/program'],
@@ -42,6 +47,32 @@ describe('Layout', () => {
   it('renders the International Patients link', () => {
     renderLayout();
     expect(screen.getAllByText('International Patients').length).toBeGreaterThan(0);
+  });
+
+  it('shows the three approved treatment names in the desktop Services menu', () => {
+    renderLayout();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Services' }));
+    const submenu = document.getElementById('desktop-submenu-services');
+    expect(submenu).not.toBeNull();
+
+    for (const [name, href] of serviceLinks) {
+      expect(within(submenu!).getByRole('link', { name })).toHaveAttribute('href', href);
+    }
+  });
+
+  it('shows the three approved treatment names in the mobile Services menu', () => {
+    renderLayout();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open main menu' }));
+    const serviceButtons = screen.getAllByRole('button', { name: 'Services' });
+    fireEvent.click(serviceButtons[serviceButtons.length - 1]);
+    const submenu = document.getElementById('mobile-submenu-services');
+    expect(submenu).not.toBeNull();
+
+    for (const [name, href] of serviceLinks) {
+      expect(within(submenu!).getByRole('link', { name })).toHaveAttribute('href', href);
+    }
   });
 
   it('keeps the desktop international patient menu concise and hub first', () => {

@@ -1,147 +1,427 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://drhaithamsharshar.com/</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/about</loc>
+    <loc>https://drhaithamsharshar.com/about/</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/contact</loc>
+    <loc>https://drhaithamsharshar.com/ar/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/about/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/contact/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/dental-tourism/saudi-arabia/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/gallery/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/refer-a-patient/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/services/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/services/dental-implants/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/services/digital-bite-assessment/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/services/full-arch-rehabilitation/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/services/full-mouth-rehabilitation/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/services/periodontal-treatment/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/services/porcelain-veneers/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/services/problems-after-dental-treatment/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/services/save-teeth-or-implants/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/services/second-opinion/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/ar/services/tmj-tmd-treatment/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/contact/</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/</loc>
+    <lastmod>2026-07-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism/bahrain</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/bahrain/</loc>
+    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism/europe</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/europe/</loc>
+    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism/europe/dental-implant-travel-guide</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/europe/dental-implant-travel-guide/</loc>
+    <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism/germany</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/germany/</loc>
+    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism/gulf</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/gulf/</loc>
+    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism/gulf/dental-implant-travel-guide</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/gulf/dental-implant-travel-guide/</loc>
+    <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism/kuwait</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/kuwait/</loc>
+    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism/oman</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/oman/</loc>
+    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism/partners</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/partners/</loc>
+    <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism/program</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/program/</loc>
+    <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism/qatar</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/qatar/</loc>
+    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism/saudi-arabia</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/saudi-arabia/</loc>
+    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism/uae</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/uae/</loc>
+    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/dental-tourism/uk</loc>
+    <loc>https://drhaithamsharshar.com/dental-tourism/uk/</loc>
+    <lastmod>2026-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/digital-smile-design</loc>
+    <loc>https://drhaithamsharshar.com/digital-smile-design/</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/gallery</loc>
+    <loc>https://drhaithamsharshar.com/gallery/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-crowding-discoloration-digital-smile-makeover-after-157-case-quality-v2-NZ2xoqfQ.webp</image:loc>
+      <image:title>HS Dental Case 157 after treatment</image:title>
+      <image:caption>HS Dental Case 157 after treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-crowding-discoloration-digital-smile-makeover-before-157-case-quality-v2-QhfYYjGF.webp</image:loc>
+      <image:title>HS Dental Case 157 before treatment</image:title>
+      <image:caption>HS Dental Case 157 before treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-dental-implant-smile-rehabilitation-digital-occlusion-after-163-case-quality-v2-DmvEKcKo.webp</image:loc>
+      <image:title>HS Dental Case 163 after treatment</image:title>
+      <image:caption>HS Dental Case 163 after treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-dental-implant-smile-rehabilitation-digital-occlusion-before-163-case-quality-v2-C6WUhQN4.webp</image:loc>
+      <image:title>HS Dental Case 163 before treatment</image:title>
+      <image:caption>HS Dental Case 163 before treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-gummy-smile-short-teeth-digital-smile-makeover-after-160-case-quality-v2-B6UE5gUs.webp</image:loc>
+      <image:title>HS Dental Case 160 after treatment</image:title>
+      <image:caption>HS Dental Case 160 after treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-gummy-smile-short-teeth-digital-smile-makeover-before-160-case-quality-v2-U5YnJH1B.webp</image:loc>
+      <image:title>HS Dental Case 160 before treatment</image:title>
+      <image:caption>HS Dental Case 160 before treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-missing-left-anterior-tooth-digital-smile-rehabilitation-after-156-case-quality-v2-DBkUQpiT.webp</image:loc>
+      <image:title>HS Dental Case 156 after treatment</image:title>
+      <image:caption>HS Dental Case 156 after treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-missing-left-anterior-tooth-digital-smile-rehabilitation-before-156-case-quality-v2-CyTKi29l.webp</image:loc>
+      <image:title>HS Dental Case 156 before treatment</image:title>
+      <image:caption>HS Dental Case 156 before treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-missing-left-central-lateral-incisor-anterior-implant-smile-after-158-case-quality-v2-nTrUiEeZ.webp</image:loc>
+      <image:title>HS Dental Case 158 after treatment</image:title>
+      <image:caption>HS Dental Case 158 after treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-missing-left-central-lateral-incisor-anterior-implant-smile-before-158-case-quality-v2-BVJHjjix.webp</image:loc>
+      <image:title>HS Dental Case 158 before treatment</image:title>
+      <image:caption>HS Dental Case 158 before treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-missing-left-lateral-incisor-smile-makeover-after-155-case-quality-v2-DvDYJPsd.webp</image:loc>
+      <image:title>HS Dental Case 155 after treatment</image:title>
+      <image:caption>HS Dental Case 155 after treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-missing-left-lateral-incisor-smile-makeover-before-155-case-quality-v2-CTqOYH0K.webp</image:loc>
+      <image:title>HS Dental Case 155 before treatment</image:title>
+      <image:caption>HS Dental Case 155 before treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-missing-right-central-lower-lateral-incisor-smile-rehabilitation-after-161-case-quality-v2-c-q7OQwj.webp</image:loc>
+      <image:title>HS Dental Case 161 after treatment</image:title>
+      <image:caption>HS Dental Case 161 after treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-missing-right-central-lower-lateral-incisor-smile-rehabilitation-before-161-case-quality-v2-1EmZZIBT.webp</image:loc>
+      <image:title>HS Dental Case 161 before treatment</image:title>
+      <image:caption>HS Dental Case 161 before treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-natural-smile-design-digital-occlusion-makeover-after-162-case-quality-v2-CqJa8pCi.webp</image:loc>
+      <image:title>HS Dental Case 162 after treatment</image:title>
+      <image:caption>HS Dental Case 162 after treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-natural-smile-design-digital-occlusion-makeover-before-162-case-quality-v2-Bdjz9Tyb.webp</image:loc>
+      <image:title>HS Dental Case 162 before treatment</image:title>
+      <image:caption>HS Dental Case 162 before treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-six-anterior-teeth-smile-design-digital-occlusion-after-159-case-quality-v2-C18M3aNG.webp</image:loc>
+      <image:title>HS Dental Case 159 after treatment</image:title>
+      <image:caption>HS Dental Case 159 after treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-six-anterior-teeth-smile-design-digital-occlusion-before-159-case-quality-v2-Di1gWr8B.webp</image:loc>
+      <image:title>HS Dental Case 159 before treatment</image:title>
+      <image:caption>HS Dental Case 159 before treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-upper-right-central-lateral-incisor-guided-implant-smile-makeover-after-154-case-quality-v2-DCqKt6uq.webp</image:loc>
+      <image:title>HS Dental Case 154 after treatment</image:title>
+      <image:caption>HS Dental Case 154 after treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drhaithamsharshar.com/assets/dr-haitham-sharshar-cairo-upper-right-central-lateral-incisor-guided-implant-smile-makeover-before-154-case-quality-v2-DCR9EYN6.webp</image:loc>
+      <image:title>HS Dental Case 154 before treatment</image:title>
+      <image:caption>HS Dental Case 154 before treatment. Approved clinical documentation shown as an unaltered comparison.</image:caption>
+    </image:image>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/guarantee</loc>
+    <loc>https://drhaithamsharshar.com/guarantee/</loc>
+    <lastmod>2026-07-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/privacy-policy</loc>
+    <loc>https://drhaithamsharshar.com/privacy-policy/</loc>
+    <lastmod>2026-07-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/send-your-records</loc>
+    <loc>https://drhaithamsharshar.com/refer-a-patient/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/send-your-records/</loc>
+    <lastmod>2026-07-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/services</loc>
+    <loc>https://drhaithamsharshar.com/services/</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/services/clear-aligners</loc>
+    <loc>https://drhaithamsharshar.com/services/clear-aligners/</loc>
+    <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/services/dental-implants</loc>
+    <loc>https://drhaithamsharshar.com/services/dental-implants/</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/services/full-arch-rehabilitation</loc>
+    <loc>https://drhaithamsharshar.com/services/digital-bite-assessment/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/services/full-arch-rehabilitation/</loc>
+    <lastmod>2026-07-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/services/tmj-tmd-treatment</loc>
+    <loc>https://drhaithamsharshar.com/services/full-mouth-rehabilitation/</loc>
+    <lastmod>2026-07-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://drhaithamsharshar.com/technology</loc>
+    <loc>https://drhaithamsharshar.com/services/neuro-bite-splint/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/services/periodontal-treatment/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/services/porcelain-veneers/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/services/problems-after-dental-treatment/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/services/save-teeth-or-implants/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/services/second-opinion/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/services/tmj-tmd-treatment/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://drhaithamsharshar.com/technology/</loc>
+    <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

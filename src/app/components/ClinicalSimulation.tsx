@@ -15,13 +15,7 @@ function FaceScanner({ reduceMotion }: { reduceMotion: boolean }) {
           <path d="M80,150 Q100,160 120,150" className="opacity-50" />
 
           {/* 3D Net Effect */}
-          <circle
-            cx="100"
-            cy="100"
-            r="80"
-            strokeDasharray="4 4"
-            className="opacity-20"
-          />
+          <circle cx="100" cy="100" r="80" strokeDasharray="4 4" className="opacity-20" />
         </svg>
       </div>
 
@@ -173,6 +167,9 @@ export function ClinicalSimulation() {
           <p className="mx-auto max-w-2xl text-gray-400">
             Photographs, scans, bite records, and examination findings can support clinician review
             when they are relevant to the individual case.
+          </p>
+          <p className="text-gold-200/80 mx-auto mt-4 max-w-2xl text-sm">
+            Educational visual only. No patient data is shown.
           </p>
         </div>
 

@@ -1,4 +1,8 @@
 import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
+import clinic from '@/data/clinic.json';
+import { CLINIC_ADDRESS } from '@/lib/seo';
+import { getClinicLanguagePair } from '@/lib/clinicLanguages';
 import {
   Menu,
   X,
@@ -36,13 +40,18 @@ export function Layout() {
   const dropdownTriggerRef = useRef<HTMLButtonElement | null>(null);
   const previousPathRef = useRef<string | null>(null);
   const location = useLocation();
+  const languagePair = getClinicLanguagePair(location.pathname);
   const { settings } = useSiteSettings();
 
   const serviceSubItems = [
-    { name: 'Dental Implants', href: '/services/dental-implants' },
+    { name: 'Dental Implant Planning', href: '/services/dental-implants' },
+    { name: 'Gum Treatment', href: '/services/periodontal-treatment/' },
+    { name: 'Porcelain Veneers', href: '/services/porcelain-veneers/' },
+    { name: 'Complex Full Mouth Rehabilitation', href: '/services/full-mouth-rehabilitation' },
+    { name: 'Full Arch Implant Rehabilitation', href: '/services/full-arch-rehabilitation' },
     { name: 'TMJ/TMD Treatment', href: '/services/tmj-tmd-treatment' },
+    { name: 'Customized Neuro-Bite Splint', href: '/services/neuro-bite-splint' },
     { name: 'Clear Aligners', href: '/services/clear-aligners' },
-    { name: 'Full Arch Rehab', href: '/services/full-arch-rehabilitation' },
   ];
 
   const internationalPatientSubItems = [
@@ -142,6 +151,7 @@ export function Layout() {
 
   return (
     <div className="bg-dark-950 selection:bg-gold-400/30 selection:text-gold-400 flex min-h-screen flex-col font-sans text-gray-200">
+      <Helmet htmlAttributes={{ lang: 'en', dir: 'ltr' }} />
       {/* Skip to content — keyboard-only link */}
       <a
         href="#main"
@@ -245,8 +255,13 @@ export function Layout() {
               )}
             </div>
 
-            {/* Mobile Menu Button */}
-            <div className="flex lg:hidden">
+            <div className="flex items-center gap-4 sm:gap-6">
+              <Link to={languagePair?.ar ?? '/ar/'} hrefLang="ar" lang="ar-EG" dir="rtl"
+                className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg border border-gold-400/35 px-3 text-sm font-bold text-gold-300 hover:bg-gold-400/10">
+                {languagePair ? 'العربية' : 'الصفحة الرئيسية بالعربية'}
+              </Link>
+              {/* Mobile Menu Button */}
+              <div className="flex lg:hidden">
               <button
                 ref={mobileMenuButtonRef}
                 type="button"
@@ -264,6 +279,7 @@ export function Layout() {
                   <Menu className="h-6 w-6" aria-hidden="true" />
                 )}
               </button>
+              </div>
             </div>
           </div>
         </nav>
@@ -400,7 +416,7 @@ export function Layout() {
             <ul className="space-y-3">
               <li className="hover:text-gold-400 flex items-center gap-2 text-gray-400 transition-colors">
                 <Phone className="text-gold-500 h-4 w-4" />
-                <span>{settings.phone}</span>
+                <a href={`tel:${clinic.bookingPhone}`}>{clinic.bookingPhone}</a>
               </li>
               <li className="hover:text-gold-400 flex items-center gap-2 text-gray-400 transition-colors">
                 <Mail className="text-gold-500 h-4 w-4" />
@@ -413,8 +429,11 @@ export function Layout() {
                 </a>
               </li>
               <li className="hover:text-gold-400 flex items-start gap-2 text-gray-400 transition-colors">
-                <MapPin className="text-gold-500 mt-1 h-4 w-4" />
-                <span>{settings.address}</span>
+                <MapPin className="text-gold-500 mt-1 h-4 w-4 shrink-0" />
+                <span>
+                  {CLINIC_ADDRESS}
+                  <span className="block">{clinic.entrance}</span>
+                </span>
               </li>
             </ul>
           </div>
@@ -480,7 +499,7 @@ export function Layout() {
             </Link>
           </div>
           <p className="text-center font-mono text-xs text-gray-400">
-            &copy; {new Date().getFullYear()} HS Clinic — Dr. Haitham Sharshar. Cairo dental clinic.
+            &copy; {new Date().getFullYear()} {clinic.name} — {clinic.doctorName}. Cairo dental clinic.
           </p>
         </div>
       </footer>

@@ -1,0 +1,19 @@
+{
+  "name": "HS Clinic",
+  "doctorName": "Dr. Haitham Sharshar",
+  "website": "https://drhaithamsharshar.com",
+  "bookingPhone": "+201101010599",
+  "streetAddress": "8/63, 10th District (Al-Shatr Al-Aashir), Zahraa El Maadi",
+  "city": "Cairo",
+  "country": "Egypt",
+  "countryCode": "EG",
+  "entrance": "Ground floor, private entrance",
+  "mapsUrl": "https://maps.app.goo.gl/nRZXCpTBDersHYwcA",
+  "mapsEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3455.9896403899997!2d31.3173259120125!3d29.97972772152815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1458390026b01b21%3A0x6de477c37f2851ec!2sDr%20Haitham%20Sharshar%20Dental%20Clinic!5e0!3m2!1sen!2seg!4v1797435781381!5m2!1sen!2seg",
+  "arabic": {
+    "name": "عيادة د. هيثم شرشر",
+    "doctorName": "د. هيثم شرشر",
+    "addressArea": "الشطر العاشر، زهراء المعادي، القاهرة، مصر",
+    "entrance": "الدور الأرضي، مدخل خاص"
+  }
+}

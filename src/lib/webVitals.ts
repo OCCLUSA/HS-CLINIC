@@ -1,16 +1,8 @@
 /**
  * Web Vitals — Report Core Web Vitals to Google Analytics 4.
- * Tracks LCP, FID, CLS, FCP, TTFB.
- * These metrics directly affect Google Search ranking.
+ * Tracks LCP, INP, CLS, FCP, TTFB.
  */
 import { onCLS, onINP, onLCP, onFCP, onTTFB, type Metric } from 'web-vitals';
-
-/** Extend Window with gtag from index.html */
-declare global {
-  interface Window {
-    gtag: (...args: unknown[]) => void;
-  }
-}
 
 function sendToGA4(metric: Metric) {
   if (typeof window.gtag !== 'function') return;

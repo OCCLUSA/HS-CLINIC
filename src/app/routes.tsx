@@ -2,6 +2,11 @@ import { createBrowserRouter } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 
 import { Layout } from './components/Layout';
+import { clinicLanguagePairs } from '@/lib/clinicLanguages';
+import { assessmentPath, referralPath } from '@/data/complex-case';
+const ArabicLayout = lazy(() => import('@/app/components/ArabicLayout'));
+const PatientGuidePage = lazy(() => import('@/app/pages/PatientGuidePage'));
+const ComplexCasePage = lazy(() => import('@/app/pages/ComplexCasePage'));
 const Home = lazy(() => import('@/app/pages/Home').then((module) => ({ default: module.Home })));
 const About = lazy(() => import('@/app/pages/About').then((module) => ({ default: module.About })));
 const Services = lazy(() =>
@@ -20,13 +25,13 @@ const Gallery = lazy(() => import('@/app/pages/Gallery'));
 const SanityStudio = lazy(() => import('@/app/pages/SanityStudio'));
 const DentalImplants = lazy(() => import('@/app/pages/services/DentalImplants'));
 const TmdTreatment = lazy(() => import('@/app/pages/services/TmdTreatment'));
+const NeuroBiteSplint = lazy(() => import('@/app/pages/services/NeuroBiteSplint'));
 const ClearAligners = lazy(() => import('@/app/pages/services/ClearAligners'));
+const FullMouthRehab = lazy(() => import('@/app/pages/services/FullMouthRehab'));
 const FullArchRehab = lazy(() => import('@/app/pages/services/FullArchRehab'));
 const ServiceDetailPage = lazy(() => import('@/app/pages/services/ServiceDetailPage'));
 const TourismProgram = lazy(() => import('@/app/pages/tourism/TourismProgram'));
-const DentalTourismPartners = lazy(() =>
-  import('@/app/pages/tourism/DentalTourismPartners')
-);
+const DentalTourismPartners = lazy(() => import('@/app/pages/tourism/DentalTourismPartners'));
 const RegionalTourismPage = lazy(() => import('@/app/pages/tourism/RegionalTourismPage'));
 const RegionalEducationPage = lazy(() => import('@/app/pages/tourism/RegionalEducationPage'));
 const PrivacyPolicy = lazy(() => import('@/app/pages/legal/PrivacyPolicy'));
@@ -51,6 +56,22 @@ const PageLoader = () => (
     />
   </div>
 );
+
+function ServicePageRecovery() {
+  return (
+    <section className="mx-auto max-w-3xl px-4 pt-32 pb-20 text-white">
+      <h1 className="font-serif text-3xl">This page couldn’t load</h1>
+      <p className="mt-4 leading-7 text-gray-300">Reload the page to try again.</p>
+      <button
+        type="button"
+        onClick={() => window.location.reload()}
+        className="bg-gold-400 text-dark-950 mt-5 min-h-11 rounded-xl px-5 py-3 font-bold hover:bg-white"
+      >
+        Reload page
+      </button>
+    </section>
+  );
+}
 
 export const router = createBrowserRouter([
   {
@@ -157,8 +178,17 @@ export const router = createBrowserRouter([
           </Suspense>
         ),
       },
+      ...['problems-after-dental-treatment', 'digital-bite-assessment', 'save-teeth-or-implants'].map(slug => ({
+        path: 'services/' + slug,
+        element: <Suspense fallback={<PageLoader />}><PatientGuidePage key={slug} /></Suspense>,
+      })),
+      ...[assessmentPath, referralPath].map((path) => ({
+        path: path.slice(1, -1),
+        element: <Suspense fallback={<PageLoader />}><ComplexCasePage /></Suspense>,
+      })),
       {
         path: 'services/dental-implants',
+        errorElement: <ServicePageRecovery />,
         element: (
           <Suspense fallback={<PageLoader />}>
             <DentalImplants />
@@ -174,10 +204,27 @@ export const router = createBrowserRouter([
         ),
       },
       {
+        path: 'services/neuro-bite-splint',
+        errorElement: <ServicePageRecovery />,
+        element: (
+          <Suspense fallback={<PageLoader />}>
+            <NeuroBiteSplint />
+          </Suspense>
+        ),
+      },
+      {
         path: 'services/clear-aligners',
         element: (
           <Suspense fallback={<PageLoader />}>
             <ClearAligners />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'services/full-mouth-rehabilitation',
+        element: (
+          <Suspense fallback={<PageLoader />}>
+            <FullMouthRehab />
           </Suspense>
         ),
       },
@@ -188,6 +235,16 @@ export const router = createBrowserRouter([
             <FullArchRehab />
           </Suspense>
         ),
+      },
+      {
+        path: 'services/periodontal-treatment',
+        errorElement: <ServicePageRecovery />,
+        element: <Suspense fallback={<PageLoader />}><PatientGuidePage /></Suspense>,
+      },
+      {
+        path: 'services/porcelain-veneers',
+        errorElement: <ServicePageRecovery />,
+        element: <Suspense fallback={<PageLoader />}><PatientGuidePage /></Suspense>,
       },
       {
         path: 'services/:slug',
@@ -246,6 +303,16 @@ export const router = createBrowserRouter([
         ),
       },
     ],
+  },
+  {
+    path: '/ar',
+    element: <Suspense fallback={<div role="status" lang="ar-EG" dir="rtl">جاري تحميل الصفحة</div>}><ArabicLayout /></Suspense>,
+    children: clinicLanguagePairs.map(({ ar, en }) => ({
+      ...(ar === '/ar/' ? { index: true as const } : { path: ar.slice('/ar/'.length, -1) }),
+      element: <Suspense fallback={<div role="status">جاري تحميل الصفحة</div>}>
+        {en === assessmentPath || en === referralPath ? <ComplexCasePage /> : <PatientGuidePage key={ar} />}
+      </Suspense>,
+    })),
   },
   {
     path: '/studio',

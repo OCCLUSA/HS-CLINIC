@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowRight,
@@ -18,6 +18,7 @@ import {
   buildFaqJsonLd,
   buildHreflangTags,
 } from '@/lib/seo';
+import { trackWhatsAppClick } from '@/lib/analytics';
 
 const whatsappHref = `https://api.whatsapp.com/send/?phone=201101010599&text=${encodeURIComponent(
   'Hello HS Clinic. I would like to ask which dental records are needed for a preliminary clinician review.'
@@ -26,9 +27,21 @@ const whatsappHref = `https://api.whatsapp.com/send/?phone=201101010599&text=${e
 const recordItems = [
   ['Recent dental images', 'A panoramic X-ray or CBCT only if you already have one.'],
   ['Clear mouth photographs', 'Smile, front teeth, side views, and the areas you want reviewed.'],
-  ['Previous treatment notes', 'Implant cards, crown details, or a recent dentist summary if available.'],
+  [
+    'Previous treatment notes',
+    'Implant cards, crown details, or a recent dentist summary if available.',
+  ],
   ['Health information', 'Relevant conditions, medicines, allergies, and smoking history.'],
 ] as const;
+
+const allowedRecordsSources = new Set([
+  'home_complex_rehab',
+  'full_mouth',
+  'full_arch',
+  'dental_implants',
+  'cases',
+  'tourism',
+]);
 
 const questions = [
   {
@@ -49,6 +62,12 @@ const questions = [
 ] as const;
 
 export default function SendYourRecords() {
+  const [searchParams] = useSearchParams();
+  const requestedSource = searchParams.get('source');
+  const recordsSource =
+    requestedSource && allowedRecordsSources.has(requestedSource)
+      ? requestedSource
+      : 'send_records_page';
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Send Your Records', path: '/send-your-records' },
@@ -94,12 +113,18 @@ export default function SendYourRecords() {
         <div className="relative mx-auto max-w-6xl text-center">
           <nav aria-label="Breadcrumb" className="mb-10 text-left text-sm text-gray-400">
             <ol className="flex items-center gap-2">
-              <li><Link to="/" className="hover:text-white">Home</Link></li>
+              <li>
+                <Link to="/" className="hover:text-white">
+                  Home
+                </Link>
+              </li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-gold-300">Send Your Records</li>
+              <li aria-current="page" className="text-gold-300">
+                Send Your Records
+              </li>
             </ol>
           </nav>
-          <p className="cinematic-hairline text-gold-300 inline-block text-sm font-semibold uppercase tracking-[0.26em]">
+          <p className="cinematic-hairline text-gold-300 inline-block text-sm font-semibold tracking-[0.26em] uppercase">
             Records first
           </p>
           <h1 className="mx-auto mt-5 max-w-4xl font-serif text-5xl font-bold md:text-7xl">
@@ -114,6 +139,7 @@ export default function SendYourRecords() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick(recordsSource)}
             className="bg-gold-400 text-dark-950 mt-8 inline-flex min-h-12 items-center gap-3 rounded-xl px-7 py-3 font-bold transition duration-200 hover:bg-white active:scale-[0.98]"
           >
             <MessageCircle className="h-5 w-5" />
@@ -124,7 +150,10 @@ export default function SendYourRecords() {
             WhatsApp is a third-party service with its own privacy terms. Share only what the clinic
             requests and what you are comfortable sending through that channel.
           </p>
-          <Link to="/privacy-policy" className="text-gold-300 mt-3 inline-block text-xs hover:text-white">
+          <Link
+            to="/privacy-policy"
+            className="text-gold-300 mt-3 inline-block text-xs hover:text-white"
+          >
             Read the website privacy boundary
           </Link>
         </div>
@@ -133,15 +162,19 @@ export default function SendYourRecords() {
       <section className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <p className="text-gold-300 text-sm font-semibold uppercase tracking-[0.2em]">
+            <p className="text-gold-300 text-sm font-semibold tracking-[0.2em] uppercase">
               Useful starting records
             </p>
             <h2 className="mt-4 font-serif text-4xl">Send only what you already have</h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {recordItems.map(([title, text], index) => {
-                const Icon = index === 0 || index === 1 ? FileImage : index === 2 ? FileText : HeartPulse;
+                const Icon =
+                  index === 0 || index === 1 ? FileImage : index === 2 ? FileText : HeartPulse;
                 return (
-                  <article key={title} className="cinematic-card rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                  <article
+                    key={title}
+                    className="cinematic-card rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+                  >
                     <Icon className="text-gold-400 h-6 w-6" />
                     <h3 className="mt-4 font-semibold">{title}</h3>
                     <p className="mt-2 text-sm leading-6 text-gray-400">{text}</p>
@@ -188,7 +221,10 @@ export default function SendYourRecords() {
           <h2 className="text-center font-serif text-4xl">Questions before you continue</h2>
           <div className="mt-8 space-y-4">
             {questions.map((item) => (
-              <article key={item.question} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+              <article
+                key={item.question}
+                className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+              >
                 <h3 className="flex items-start gap-3 font-semibold">
                   <CheckCircle2 className="text-gold-400 mt-0.5 h-5 w-5 shrink-0" />
                   {item.question}

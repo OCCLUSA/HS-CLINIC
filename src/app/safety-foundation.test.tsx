@@ -24,6 +24,8 @@ vi.mock('@/hooks/useCmsData', () => ({
 }));
 
 import { Contact } from '@/app/pages/Contact';
+import { About } from '@/app/pages/About';
+import clinic from '@/data/clinic.json';
 import Gallery from '@/app/pages/Gallery';
 import { CookieConsent } from '@/app/components/CookieConsent';
 import { YouTubeEmbed } from '@/app/components/YouTubeEmbed';
@@ -94,10 +96,19 @@ describe('patient trust and privacy foundation', () => {
 
     expect(container.querySelector('iframe')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /load clinic map/i }));
-    expect(container.querySelector('iframe')).toHaveAttribute(
-      'src',
-      expect.stringContaining('google.com/maps/embed')
-    );
+    expect(container.querySelector('iframe')).toHaveAttribute('src', clinic.mapsEmbedUrl);
+    expect(screen.getByRole('link', { name: /open in google maps/i })).toHaveAttribute('href', clinic.mapsUrl);
+  });
+
+  it('introduces the doctor with a portrait, patient guides and the shared booking phone', () => {
+    const { container } = renderPage(<About />);
+
+    expect(screen.getByRole('heading', { level: 1, name: clinic.doctorName })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: clinic.doctorName })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /dental implant planning/i })).toHaveAttribute('href', '/services/dental-implants');
+    expect(screen.getByRole('link', { name: /jaw pain and tmd/i })).toHaveAttribute('href', '/services/tmj-tmd-treatment');
+    expect(screen.getByRole('link', { name: /call/i })).toHaveAttribute('href', `tel:${clinic.bookingPhone}`);
+    expect(container).not.toHaveTextContent(/professional credentials|owner provides/i);
   });
 
   it('shows the ten owner-approved HS Dental Cases as whole-photo comparisons', () => {
@@ -105,7 +116,7 @@ describe('patient trust and privacy foundation', () => {
     const pageSource = readFileSync(resolve(process.cwd(), 'src/app/pages/HsDentalCases.tsx'), 'utf8');
 
     expect(screen.getByRole('heading', { name: /hs dental cases/i })).toBeInTheDocument();
-    expect(screen.getByText(/no patient case is published without/i)).toBeInTheDocument();
+    expect(screen.getByText(/we publish case photographs only with documented patient consent/i)).toBeInTheDocument();
     expect(screen.queryByRole('slider')).not.toBeInTheDocument();
     expect(screen.getAllByRole('group', { name: /photo view/i })).toHaveLength(10);
     expect(screen.getAllByRole('button', { name: /show before photo/i })).toHaveLength(10);

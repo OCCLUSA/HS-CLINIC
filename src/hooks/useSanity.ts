@@ -96,7 +96,6 @@ export function useSanityQuery<T = unknown>(
 export function useSanityImage(source: any, width?: number): string {
   if (!source) return '';
 
-  let img = urlFor(source).auto('format');
-  if (width) img = img.width(width);
-  return img.url();
+  const image = urlFor(source);
+  return (width ? image.width(width) : image).url();
 }

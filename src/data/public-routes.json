@@ -1,33 +1,508 @@
 [
-  { "path": "/", "indexable": true, "sitemap": true, "prerender": true, "priority": "1.0", "changefreq": "weekly" },
-  { "path": "/about", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.8", "changefreq": "monthly" },
-  { "path": "/services", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.9", "changefreq": "monthly" },
-  { "path": "/technology", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.8", "changefreq": "monthly" },
-  { "path": "/digital-smile-design", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.9", "changefreq": "monthly" },
-  { "path": "/dental-tourism", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.9", "changefreq": "weekly" },
-  { "path": "/dental-tourism/program", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.8", "changefreq": "monthly" },
-  { "path": "/dental-tourism/partners", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.8", "changefreq": "monthly" },
-  { "path": "/dental-tourism/gulf", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.8", "changefreq": "monthly" },
-  { "path": "/dental-tourism/saudi-arabia", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.8", "changefreq": "monthly" },
-  { "path": "/dental-tourism/uae", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.8", "changefreq": "monthly" },
-  { "path": "/dental-tourism/kuwait", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.8", "changefreq": "monthly" },
-  { "path": "/dental-tourism/qatar", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.8", "changefreq": "monthly" },
-  { "path": "/dental-tourism/oman", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.8", "changefreq": "monthly" },
-  { "path": "/dental-tourism/bahrain", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.8", "changefreq": "monthly" },
-  { "path": "/dental-tourism/europe", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.8", "changefreq": "monthly" },
-  { "path": "/dental-tourism/uk", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.8", "changefreq": "monthly" },
-  { "path": "/dental-tourism/germany", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.8", "changefreq": "monthly" },
-  { "path": "/dental-tourism/gulf/dental-implant-travel-guide", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.75", "changefreq": "monthly" },
-  { "path": "/dental-tourism/europe/dental-implant-travel-guide", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.75", "changefreq": "monthly" },
-  { "path": "/send-your-records", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.85", "changefreq": "monthly" },
-  { "path": "/gallery", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.85", "changefreq": "monthly" },
-  { "path": "/contact", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.7", "changefreq": "yearly" },
-  { "path": "/services/dental-implants", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.9", "changefreq": "monthly" },
-  { "path": "/services/tmj-tmd-treatment", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.9", "changefreq": "monthly" },
-  { "path": "/services/clear-aligners", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.9", "changefreq": "monthly" },
-  { "path": "/services/full-arch-rehabilitation", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.9", "changefreq": "monthly" },
-  { "path": "/guarantee", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.6", "changefreq": "yearly" },
-  { "path": "/privacy-policy", "indexable": true, "sitemap": true, "prerender": true, "priority": "0.3", "changefreq": "yearly" },
-  { "path": "/terms-of-service", "indexable": false, "sitemap": false, "prerender": true, "priority": "0.0", "changefreq": "yearly" },
-  { "path": "/medical-disclaimer", "indexable": false, "sitemap": false, "prerender": true, "priority": "0.0", "changefreq": "yearly" }
+  {
+    "path": "/",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "1.0",
+    "changefreq": "weekly",
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/about",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-11-24"
+  },
+  {
+    "path": "/services",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.9",
+    "changefreq": "monthly",
+    "lastmod": "2026-11-24"
+  },
+  {
+    "path": "/services/second-opinion",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly"
+  },
+  {
+    "path": "/refer-a-patient",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.7",
+    "changefreq": "monthly"
+  },
+  {
+    "path": "/ar/services/second-opinion",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly"
+  },
+  {
+    "path": "/ar/refer-a-patient",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.7",
+    "changefreq": "monthly"
+  },
+  {
+    "path": "/ar/dental-tourism/saudi-arabia",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.7",
+    "changefreq": "monthly"
+  },
+  {
+    "path": "/technology",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-13"
+  },
+  {
+    "path": "/digital-smile-design",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.9",
+    "changefreq": "monthly",
+    "lastmod": "2026-11-24"
+  },
+  {
+    "path": "/dental-tourism",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.9",
+    "changefreq": "weekly",
+    "lastmod": "2026-07-13"
+  },
+  {
+    "path": "/dental-tourism/program",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-13"
+  },
+  {
+    "path": "/dental-tourism/partners",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-13"
+  },
+  {
+    "path": "/dental-tourism/gulf",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-14"
+  },
+  {
+    "path": "/dental-tourism/saudi-arabia",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-14"
+  },
+  {
+    "path": "/dental-tourism/uae",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-14"
+  },
+  {
+    "path": "/dental-tourism/kuwait",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-14"
+  },
+  {
+    "path": "/dental-tourism/qatar",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-14"
+  },
+  {
+    "path": "/dental-tourism/oman",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-14"
+  },
+  {
+    "path": "/dental-tourism/bahrain",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-14"
+  },
+  {
+    "path": "/dental-tourism/europe",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-14"
+  },
+  {
+    "path": "/dental-tourism/uk",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-14"
+  },
+  {
+    "path": "/dental-tourism/germany",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-14"
+  },
+  {
+    "path": "/dental-tourism/gulf/dental-implant-travel-guide",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.75",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-13"
+  },
+  {
+    "path": "/dental-tourism/europe/dental-implant-travel-guide",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.75",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-13"
+  },
+  {
+    "path": "/send-your-records",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.85",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-19"
+  },
+  {
+    "path": "/gallery",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.85",
+    "changefreq": "monthly",
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/contact",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.7",
+    "changefreq": "yearly",
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/services/dental-implants",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.9",
+    "changefreq": "monthly",
+    "lastmod": "2026-11-24"
+  },
+  {
+    "path": "/services/full-mouth-rehabilitation",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.9",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-19"
+  },
+  {
+    "path": "/services/tmj-tmd-treatment",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.9",
+    "changefreq": "monthly",
+    "lastmod": "2026-11-23"
+  },
+  {
+    "path": "/services/neuro-bite-splint",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.9",
+    "changefreq": "monthly",
+    "lastmod": "2026-11-23"
+  },
+  {
+    "path": "/services/clear-aligners",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.9",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-13"
+  },
+  {
+    "path": "/services/full-arch-rehabilitation",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.9",
+    "changefreq": "monthly",
+    "lastmod": "2026-07-19"
+  },
+  {
+    "path": "/guarantee",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.6",
+    "changefreq": "yearly",
+    "lastmod": "2026-07-13"
+  },
+  {
+    "path": "/privacy-policy",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.3",
+    "changefreq": "yearly",
+    "lastmod": "2026-07-12"
+  },
+  {
+    "path": "/services/periodontal-treatment",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-11-24"
+  },
+  {
+    "path": "/services/porcelain-veneers",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-11-24"
+  },
+  {
+    "path": "/ar",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/ar/about",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-11-24"
+  },
+  {
+    "path": "/ar/services",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/ar/services/dental-implants",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-11-24"
+  },
+  {
+    "path": "/ar/services/periodontal-treatment",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-11-24"
+  },
+  {
+    "path": "/ar/services/porcelain-veneers",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-11-24"
+  },
+  {
+    "path": "/ar/services/tmj-tmd-treatment",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-11-24"
+  },
+  {
+    "path": "/ar/contact",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/terms-of-service",
+    "indexable": false,
+    "sitemap": false,
+    "prerender": true,
+    "priority": "0.0",
+    "changefreq": "yearly"
+  },
+  {
+    "path": "/medical-disclaimer",
+    "indexable": false,
+    "sitemap": false,
+    "prerender": true,
+    "priority": "0.0",
+    "changefreq": "yearly"
+  },
+  {
+    "path": "/services/problems-after-dental-treatment",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/services/digital-bite-assessment",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/services/save-teeth-or-implants",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/ar/services/problems-after-dental-treatment",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/ar/services/digital-bite-assessment",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/ar/services/save-teeth-or-implants",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/ar/services/full-mouth-rehabilitation",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/ar/services/full-arch-rehabilitation",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/ar/gallery",
+    "indexable": true,
+    "sitemap": true,
+    "prerender": true,
+    "priority": "0.7",
+    "changefreq": "monthly",
+    "lastmod": "2026-12-16"
+  }
 ]

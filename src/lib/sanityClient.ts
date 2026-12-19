@@ -20,12 +20,12 @@ export const sanityClient = createClient({
 const builder = createImageUrlBuilder(sanityClient);
 
 /**
- * Build an optimised image URL from a Sanity image reference.
+ * Deliver compressed WebP independently of the request's Accept header.
  *
  * @example
  * const url = urlFor(doc.mainImage).width(800).url();
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function urlFor(source: any) {
-  return builder.image(source);
+  return builder.image(source).format('webp').quality(85);
 }

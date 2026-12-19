@@ -8,10 +8,8 @@ vi.mock('@/lib/sanityClient', () => ({
     fetch: vi.fn(),
   },
   urlFor: vi.fn(() => ({
-    auto: () => ({
-      width: () => ({ url: () => 'https://cdn.sanity.io/mock.webp' }),
-      url: () => 'https://cdn.sanity.io/mock.webp',
-    }),
+    width: () => ({ url: () => 'https://cdn.sanity.io/mock.webp' }),
+    url: () => 'https://cdn.sanity.io/mock.webp',
   })),
 }));
 

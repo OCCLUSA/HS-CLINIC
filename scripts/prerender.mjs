@@ -1,22 +1,25 @@
 import { chromium } from 'playwright';
-import { createClient } from '@sanity/client';
 import { spawn } from 'child_process';
 import fs from 'fs';
+import net from 'net';
 import path from 'path';
-import 'dotenv/config';
+import { fileURLToPath } from 'node:url';
 
-const sanityClient = createClient({
-  projectId: process.env.VITE_SANITY_PROJECT_ID || 'nk38o90y',
-  dataset: process.env.VITE_SANITY_DATASET || 'production',
-  apiVersion: '2026-02-14',
-  useCdn: false,
-});
-
-const SITE_URL = 'https://drhaithamsharshar.com';
-const PREVIEW_URL = 'http://localhost:4173';
+const clinic = JSON.parse(fs.readFileSync(new URL('../src/data/clinic.json', import.meta.url), 'utf8'));
+const SITE_URL = clinic.website;
 const routeManifestPath = path.resolve(process.cwd(), 'src/data/public-routes.json');
 const publicRoutes = JSON.parse(fs.readFileSync(routeManifestPath, 'utf8'));
 const manifestByPath = new Map(publicRoutes.map((route) => [route.path, route]));
+const bilingualPaths = JSON.parse(fs.readFileSync(new URL('../src/data/arabic-pairs.json', import.meta.url), 'utf8'));
+const bilingualAlternates = new Map(bilingualPaths.flatMap((en) => {
+  const ar = en === '/' ? '/ar' : `/ar${en}`;
+  const urls = { en: pageUrl(en), ar: pageUrl(ar), 'x-default': pageUrl(en) };
+  return [[en, urls], [ar, urls]];
+}));
+
+function pageUrl(route) {
+  return route === '/' ? `${SITE_URL}/` : `${SITE_URL}${route}/`;
+}
 
 function validateRouteManifest(routes) {
   const seen = new Set();
@@ -29,25 +32,43 @@ function validateRouteManifest(routes) {
     }
     seen.add(route.path);
   }
-}
-
-async function fetchDynamicServiceRoutes() {
-  try {
-    const docs = await sanityClient.fetch(
-      `*[_type == "service" && defined(slug.current) && ownerApproved == true && clinicianCopyApproved == true]{"slug": slug.current}`
-    );
-    const routes = docs
-      .filter((doc) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(doc.slug))
-      .map((doc) => `/services/${doc.slug}`);
-    console.log(`✅ Found ${routes.length} dynamic service routes.`);
-    return routes;
-  } catch (error) {
-    console.warn(`⚠️ Sanity service routes unavailable: ${error.message}`);
-    return [];
+  for (const route of bilingualAlternates.keys()) {
+    const entry = manifestByPath.get(route);
+    if (!entry?.sitemap || !entry.indexable || !entry.prerender) {
+      throw new Error(`Bilingual route must be indexable, prerendered and in the sitemap: ${route}`);
+    }
   }
 }
 
-function sanitizePrerenderedHtml(html) {
+export function getPrerenderRoutes(sitemapXml) {
+  validateRouteManifest(publicRoutes);
+  const sitemapRoutes = new Set();
+
+  for (const [, loc] of sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const route = new URL(loc).pathname.replace(/\/$/, '') || '/';
+    const manifestEntry = manifestByPath.get(route);
+    const allowed = manifestEntry
+      ? manifestEntry.indexable && manifestEntry.prerender && manifestEntry.sitemap
+      : /^\/services\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(route);
+    if (pageUrl(route) !== loc || !allowed || sitemapRoutes.has(route)) {
+      throw new Error(`Unexpected or duplicate sitemap URL: ${loc}`);
+    }
+    sitemapRoutes.add(route);
+  }
+
+  for (const entry of publicRoutes) {
+    if (entry.sitemap && !sitemapRoutes.has(entry.path)) {
+      throw new Error(`Missing sitemap URL: ${pageUrl(entry.path)}`);
+    }
+  }
+
+  return [...new Set([
+    ...publicRoutes.filter((route) => route.prerender).map((route) => route.path),
+    ...sitemapRoutes,
+  ])];
+}
+
+export function sanitizePrerenderedHtml(html) {
   let sanitized = html.replace(/<script>try\{[\s\S]*?console-ninja[\s\S]*?<\/script>/gi, '');
   sanitized = sanitized.replace(/<script>try\{[\s\S]*?wallabyjs[\s\S]*?<\/script>/gi, '');
   return sanitized;
@@ -78,10 +99,10 @@ function validateJsonLd(route, html) {
   }
 }
 
-function validateSnapshot(route, html) {
+export function validateSnapshot(route, html) {
   const errors = [];
   const htmlWithoutScripts = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
-  const expectedCanonical = route === '/' ? `${SITE_URL}/` : `${SITE_URL}${route}`;
+  const expectedCanonical = pageUrl(route);
   const titleMatches = [...html.matchAll(/<title(?:\s[^>]*)?>([\s\S]*?)<\/title>/gi)];
   const descriptions = tagsByAttribute(html, 'meta', 'name', 'description');
   const canonicals = tagsByAttribute(html, 'link', 'rel', 'canonical');
@@ -112,6 +133,25 @@ function validateSnapshot(route, html) {
   }
   if (new Set(hrefLangs).size !== hrefLangs.length) {
     errors.push('duplicate hreflang values');
+  }
+  const alternates = bilingualAlternates.get(route);
+  if (alternates) {
+    const htmlTag = html.match(/<html\b[^>]*>/i)?.[0] ?? '';
+    const isArabic = expectedCanonical === alternates.ar;
+    const lang = isArabic ? 'ar-EG' : 'en';
+    const dir = isArabic ? 'rtl' : 'ltr';
+    if (getAttribute(htmlTag, 'lang') !== lang || getAttribute(htmlTag, 'dir') !== dir) {
+      errors.push(`expected document language ${lang} and direction ${dir}`);
+    }
+    for (const [language, expectedUrl] of Object.entries(alternates)) {
+      const tag = alternateTags.find((alternate) => getAttribute(alternate, 'hreflang') === language);
+      if (!tag || getAttribute(tag, 'href') !== expectedUrl) {
+        errors.push(`missing or incorrect ${language} alternate`);
+      }
+    }
+    if (alternateTags.length !== Object.keys(alternates).length) {
+      errors.push('unexpected alternate on a bilingual page');
+    }
   }
 
   const requiredSocialTags = [
@@ -167,10 +207,26 @@ function validateSnapshot(route, html) {
   }
 }
 
-async function waitForPreview() {
+async function findAvailablePreviewPort() {
+  return new Promise((resolve, reject) => {
+    const server = net.createServer();
+    server.unref();
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', () => {
+      const address = server.address();
+      if (!address || typeof address === 'string') {
+        server.close(() => reject(new Error('Could not allocate a local preview port.')));
+        return;
+      }
+      server.close(() => resolve(address.port));
+    });
+  });
+}
+
+async function waitForPreview(previewUrl) {
   for (let attempt = 0; attempt < 30; attempt += 1) {
     try {
-      const response = await fetch(`${PREVIEW_URL}/`, { method: 'HEAD' });
+      const response = await fetch(`${previewUrl}/`, { method: 'HEAD' });
       if (response.ok) return;
     } catch {
       // The preview process is still starting.
@@ -203,24 +259,22 @@ async function stopServer(server) {
 
 async function run() {
   console.log('🚀 Starting fail-closed prerender process...');
-  validateRouteManifest(publicRoutes);
-
-  const dynamicRoutes = await fetchDynamicServiceRoutes();
-  const manifestRoutes = publicRoutes
-    .filter((route) => route.prerender)
-    .map((route) => route.path);
-  const allRoutes = [...new Set([...manifestRoutes, ...dynamicRoutes])];
+  const distDir = path.resolve(process.cwd(), process.env.HS_CLINIC_BUILD_OUTPUT || 'dist');
+  // Capture the exact approved routes listed by this build, even if CMS contents change afterward.
+  const allRoutes = getPrerenderRoutes(fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8'));
   const snapshots = new Map();
   const failures = [];
   const viteBin = path.resolve(process.cwd(), 'node_modules/vite/bin/vite.js');
-  const server = spawn(process.execPath, [viteBin, 'preview', '--port', '4173'], {
+  const previewPort = await findAvailablePreviewPort();
+  const previewUrl = `http://127.0.0.1:${previewPort}`;
+  const server = spawn(process.execPath, [viteBin, 'preview', '--outDir', distDir, '--host', '127.0.0.1', '--port', String(previewPort), '--strictPort'], {
     stdio: 'ignore',
     shell: false,
   });
   let browser;
 
   try {
-    await waitForPreview();
+    await waitForPreview(previewUrl);
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ reducedMotion: 'reduce' });
 
@@ -231,7 +285,7 @@ async function run() {
 
       try {
         console.log(`📸 Auditing: ${route}`);
-        const response = await page.goto(`${PREVIEW_URL}${route}`, {
+        const response = await page.goto(`${previewUrl}${route}`, {
           waitUntil: 'networkidle',
           timeout: 30000,
         });
@@ -269,7 +323,6 @@ async function run() {
     throw new Error(`Prerender quality gate failed:\n${failures.join('\n')}`);
   }
 
-  const distDir = path.resolve(process.cwd(), 'dist');
   for (const [route, html] of snapshots) {
     const relativeRoute = route === '/' ? '' : route.replace(/^\/+/, '');
     const targetDir = path.join(distDir, relativeRoute);
@@ -280,7 +333,9 @@ async function run() {
   console.log(`✅ Prerendered and validated ${snapshots.size} routes after stopping the server.`);
 }
 
-run().catch((error) => {
-  console.error('❌ Prerender failed:', error.message);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  run().catch((error) => {
+    console.error('❌ Prerender failed:', error.message);
+    process.exit(1);
+  });
+}

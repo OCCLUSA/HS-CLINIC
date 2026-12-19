@@ -1,12 +1,14 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, ChevronRight, FileText, ShieldCheck } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { ArrowRight, ChevronRight, FileText, ShieldCheck } from 'lucide-react';
 import {
   DEFAULT_OG_IMAGE,
   DEFAULT_OG_IMAGE_ALT,
   DEFAULT_OG_IMAGE_HEIGHT,
   DEFAULT_OG_IMAGE_TYPE,
   DEFAULT_OG_IMAGE_WIDTH,
+  CLINIC_ID,
   SITE_NAME,
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
@@ -41,6 +43,10 @@ export type ServiceRecordsFirstContent = {
 
 type ServiceRecordsFirstPageProps = {
   content: ServiceRecordsFirstContent;
+  children?: ReactNode;
+  recordsSource?: string;
+  ctaLabel?: string;
+  caseLink?: { sectionId: string; label: string };
 };
 
 const reviewStages = [
@@ -62,11 +68,17 @@ const reviewStages = [
   },
 ] as const;
 
-export function ServiceRecordsFirstPage({ content }: ServiceRecordsFirstPageProps) {
+export function ServiceRecordsFirstPage({
+  content,
+  children,
+  recordsSource,
+  ctaLabel = 'Send your records',
+  caseLink,
+}: ServiceRecordsFirstPageProps) {
   const breadcrumbItems = [
     { name: 'Home', path: '/' },
     { name: 'Services', path: '/services' },
-    { name: content.breadcrumbLabel, path: new URL(content.seo.canonical).pathname },
+    { name: content.breadcrumbLabel, path: new URL(content.seo.canonical).pathname.replace(/\/$/, '') },
   ];
   const pageSchema = {
     '@context': 'https://schema.org',
@@ -75,9 +87,13 @@ export function ServiceRecordsFirstPage({ content }: ServiceRecordsFirstPageProp
     description: content.introduction,
     url: content.seo.canonical,
     inLanguage: 'en',
+    publisher: { '@id': CLINIC_ID },
   };
   const breadcrumbSchema = buildBreadcrumbJsonLd(breadcrumbItems);
   const faqSchema = buildFaqJsonLd([...content.faqs]);
+  const recordsPath = recordsSource
+    ? `/send-your-records?source=${encodeURIComponent(recordsSource)}`
+    : '/send-your-records';
 
   return (
     <div className="bg-dark-950 min-h-screen overflow-hidden text-white">
@@ -156,21 +172,22 @@ export function ServiceRecordsFirstPage({ content }: ServiceRecordsFirstPageProp
               </p>
               <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                 <Link
-                  to="/send-your-records"
+                  to={recordsPath}
                   className="bg-gold-400 text-dark-950 inline-flex min-h-12 items-center gap-3 rounded-xl px-7 py-3 font-bold transition-colors duration-200 hover:bg-white motion-reduce:transition-none"
                 >
-                  Send your records
+                  {ctaLabel}
                   <ArrowRight aria-hidden="true" className="h-5 w-5" />
                 </Link>
-                <p className="flex items-center gap-2 text-sm text-gray-400">
-                  <CheckCircle2 aria-hidden="true" className="text-gold-400 h-5 w-5" />
-                  Screening suggestion only
-                </p>
+                {caseLink && (
+                  <a href={`#${caseLink.sectionId}`} className="text-gold-300 font-semibold underline underline-offset-4 hover:text-white">
+                    {caseLink.label}
+                  </a>
+                )}
               </div>
             </div>
 
             <aside
-              aria-label="Clinical boundary"
+              aria-label="Before planning treatment"
               className="glass-card border-gold-400/20 relative overflow-hidden p-7 sm:p-9"
             >
               <div
@@ -178,13 +195,20 @@ export function ServiceRecordsFirstPage({ content }: ServiceRecordsFirstPageProp
                 className="from-gold-400/10 pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r via-white/30 to-transparent"
               />
               <ShieldCheck aria-hidden="true" className="text-gold-400 h-8 w-8" />
-              <h2 className="mt-5 font-serif text-3xl">Clinical boundary</h2>
+              <h2 className="mt-5 font-serif text-3xl">Before planning treatment</h2>
               <p className="mt-4 leading-7 text-gray-300">{content.clinicalBoundary}</p>
-              <p className="mt-5 text-sm font-semibold text-white">Clinician review required.</p>
             </aside>
           </div>
         </div>
       </section>
+
+      {children && (
+        <section className="px-4 pb-8 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl">
+            {children}
+          </div>
+        </section>
+      )}
 
       <section className="border-y border-white/5 bg-white/[0.02] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
@@ -216,7 +240,7 @@ export function ServiceRecordsFirstPage({ content }: ServiceRecordsFirstPageProp
             <h2 className="font-serif text-4xl">What the first review can do</h2>
             <p className="mt-5 leading-7 text-gray-400">
               It can organise records and prepare useful questions. It cannot provide an online
-              diagnosis, final treatment decision, guaranteed result, or fixed timeline.
+              diagnosis, final treatment decision, promised result, or fixed timeline.
             </p>
           </div>
           <ol className="grid gap-4 sm:grid-cols-2">
@@ -267,10 +291,10 @@ export function ServiceRecordsFirstPage({ content }: ServiceRecordsFirstPageProp
             examination and appropriate diagnostics.
           </p>
           <Link
-            to="/send-your-records"
+            to={recordsPath}
             className="bg-gold-400 text-dark-950 mt-8 inline-flex min-h-12 items-center gap-3 rounded-xl px-7 py-3 font-bold transition-colors duration-200 hover:bg-white motion-reduce:transition-none"
           >
-            Send your records
+            {ctaLabel}
             <ArrowRight aria-hidden="true" className="h-5 w-5" />
           </Link>
         </div>

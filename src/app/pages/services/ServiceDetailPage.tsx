@@ -132,14 +132,13 @@ export default function ServiceDetailPage() {
             </Link>
           </div>
 
-          <aside className="glass-card border-gold-400/20 p-8" aria-label="Clinical boundary">
+          <aside className="glass-card border-gold-400/20 p-8" aria-label="Before planning treatment">
             <ShieldCheck aria-hidden="true" className="text-gold-400 h-8 w-8" />
-            <h2 className="mt-5 font-serif text-3xl">Clinical boundary</h2>
+            <h2 className="mt-5 font-serif text-3xl">Before planning treatment</h2>
             <p className="mt-4 leading-7 text-gray-300">
               This page provides general information. Suitability, diagnosis, treatment choices,
               risks, alternatives, timing, and costs require examination and clinician review.
             </p>
-            <p className="mt-5 text-sm font-semibold text-white">Clinician review required.</p>
           </aside>
         </section>
       </div>

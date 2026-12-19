@@ -9,6 +9,7 @@ import {
   DEFAULT_OG_IMAGE_TYPE,
   DEFAULT_OG_IMAGE_WIDTH,
   buildLocalBusinessJsonLd,
+  buildClinicianJsonLd,
   buildFAQJsonLd,
   buildBreadcrumbJsonLd,
   buildHreflangTags,
@@ -22,10 +23,20 @@ import {
   BrainCircuit,
   ShieldCheck,
   Microscope,
+  ArrowRight,
+  MessageCircle,
   type LucideIcon,
 } from 'lucide-react';
 import { CyberHero } from '@/app/components/CyberHero';
-import { ClinicalSimulation } from '@/app/components/ClinicalSimulation';
+import { HomeCaseHighlights } from '@/app/components/home/HomeCaseHighlights';
+import { HomePatientConcerns } from '@/app/components/home/HomePatientConcerns';
+import { HomePatientPath } from '@/app/components/home/HomePatientPath';
+import { HomePlanningScopes } from '@/app/components/home/HomePlanningScopes';
+import {
+  ClinicalPhotographyPanel,
+  HomeOperatorTrust,
+} from '@/app/components/home/HomeOperatorTrust';
+import { HomeClinicalPlanningPanel } from '@/app/components/home/HomeClinicalPlanningPanel';
 import { GlowCard } from '@/app/components/ui/GlowCard';
 import { useHomepageSettings, useSiteSettings, useSanityImage } from '@/hooks/useCmsData';
 
@@ -42,8 +53,11 @@ const ICON_MAP: Record<string, LucideIcon> = {
 export function Home() {
   const { homepage } = useHomepageSettings();
   const { settings } = useSiteSettings();
-  const ogImageUrl = useSanityImage(settings.ogImage, 1200) || DEFAULT_OG_IMAGE;
-  const jsonLd = buildLocalBusinessJsonLd(settings);
+  const cmsOgImageUrl = useSanityImage(settings.ogImage, 1200);
+  const ogImageUrl = cmsOgImageUrl || DEFAULT_OG_IMAGE;
+  const ogImageAlt = cmsOgImageUrl ? settings.ogImageAlt : DEFAULT_OG_IMAGE_ALT;
+  const jsonLd = buildLocalBusinessJsonLd();
+  const clinicianJsonLd = buildClinicianJsonLd();
   const faqJsonLd = buildFAQJsonLd(HOMEPAGE_FAQS);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(BREADCRUMBS.home);
 
@@ -70,9 +84,9 @@ export function Home() {
         <meta property="og:image" content={ogImageUrl} />
         <meta property="og:image:secure_url" content={ogImageUrl} />
         <meta property="og:image:type" content={DEFAULT_OG_IMAGE_TYPE} />
-        <meta property="og:image:width" content={String(DEFAULT_OG_IMAGE_WIDTH)} />
-        <meta property="og:image:height" content={String(DEFAULT_OG_IMAGE_HEIGHT)} />
-        <meta property="og:image:alt" content={DEFAULT_OG_IMAGE_ALT} />
+        {!cmsOgImageUrl && <meta property="og:image:width" content={String(DEFAULT_OG_IMAGE_WIDTH)} />}
+        {!cmsOgImageUrl && <meta property="og:image:height" content={String(DEFAULT_OG_IMAGE_HEIGHT)} />}
+        <meta property="og:image:alt" content={ogImageAlt} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE_NAME} />
         <meta property="og:locale" content="en_EG" />
@@ -81,9 +95,10 @@ export function Home() {
         <meta name="twitter:title" content={SEO.home.title} />
         <meta name="twitter:description" content={SEO.home.description} />
         <meta name="twitter:image" content={ogImageUrl} />
-        <meta name="twitter:image:alt" content={DEFAULT_OG_IMAGE_ALT} />
+        <meta name="twitter:image:alt" content={ogImageAlt} />
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(clinicianJsonLd)}</script>
         {/* JSON-LD FAQ schema for rich snippets in search results */}
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
         {/* JSON-LD Breadcrumb schema for navigation trails in search results */}
@@ -92,7 +107,63 @@ export function Home() {
 
       <CyberHero />
 
-      <ClinicalSimulation />
+      <HomeCaseHighlights />
+
+      <section className="relative border-y border-white/5 px-4 py-24 sm:px-6 lg:px-8">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(212,175,55,0.09),transparent_42%)]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="text-gold-300 text-sm font-semibold tracking-[0.24em] uppercase">
+              Examination led planning
+            </p>
+            <h2 className="mt-4 font-serif text-4xl text-white md:text-5xl">
+              Which treatment options fit your needs?
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-300">
+              HS Clinic in Zahraa El Maadi, Cairo provides examination-led planning for dental
+              implants, complex full-mouth rehabilitation, and full-arch implant rehabilitation.
+              Planning considers which teeth may be preserved, what may require rebuilding or
+              replacement, how the gums and bite affect the options, and what maintenance may be
+              needed.
+            </p>
+
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              {[
+                ['Full Mouth Rehabilitation', '/services/full-mouth-rehabilitation'],
+                ['Full Arch Implant Rehabilitation', '/services/full-arch-rehabilitation'],
+                ['Dental Implant Planning', '/services/dental-implants'],
+                ['Jaw Pain and TMD Assessment', '/services/tmj-tmd-treatment'],
+                ['HS Dental Cases', '/gallery'],
+              ].map(([label, path]) => (
+                <Link
+                  key={path}
+                  to={path}
+                  className="text-gold-300 hover:border-gold-400/40 flex min-h-12 items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3 font-semibold transition-colors hover:text-white motion-reduce:transition-none"
+                >
+                  <span>{label}</span>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                </Link>
+              ))}
+            </div>
+
+            <Link
+              to="/send-your-records?source=home_complex_rehab"
+              className="bg-gold-400 text-dark-950 mt-8 inline-flex min-h-12 items-center gap-3 rounded-xl px-7 py-3 font-bold transition-colors hover:bg-white motion-reduce:transition-none"
+            >
+              <MessageCircle aria-hidden="true" className="h-5 w-5" />
+              Start a WhatsApp records review
+            </Link>
+          </div>
+
+          <HomePlanningScopes />
+        </div>
+      </section>
+
+      <HomeOperatorTrust />
+
+      <HomePatientConcerns />
+
+      <HomeClinicalPlanningPanel />
 
       {/* Feature Grid */}
       <section className="relative px-4 py-32 sm:px-6 lg:px-8">
@@ -127,7 +198,7 @@ export function Home() {
 
       {/* Patient pathway and clinical boundaries */}
       <section className="relative border-t border-white/5 px-4 py-24 sm:px-6 lg:px-8">
-        <div className="relative mx-auto max-w-5xl">
+        <div className="relative mx-auto max-w-7xl">
           <div className="mb-12 text-center">
             <h2 className="text-gold-400 mb-4 font-mono text-sm tracking-[0.5em]">
               A CLEAR PATIENT PATH
@@ -136,11 +207,11 @@ export function Home() {
               Digital Records Support Clinician Review
             </h3>
           </div>
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid items-start gap-8 md:grid-cols-2 lg:grid-cols-[0.85fr_0.85fr_1.3fr]">
             <div className="space-y-4">
               <p className="text-lg leading-relaxed text-gray-300">
                 Digital images, bite records, and scans can support a dental examination when they
-                are clinically relevant. No device or website result makes a diagnosis by itself.
+                are clinically relevant.
               </p>
               <p className="leading-relaxed text-gray-400">
                 Treatment options, materials, timing, alternatives, and limitations are discussed
@@ -159,9 +230,14 @@ export function Home() {
                 does not confirm suitability, a fixed visit count, a price, or a treatment outcome.
               </p>
             </div>
+            <div className="md:col-span-2 lg:col-span-1">
+              <ClinicalPhotographyPanel />
+            </div>
           </div>
         </div>
       </section>
+
+      <HomePatientPath />
 
       <section className="border-t border-white/5 px-4 py-24 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl">
@@ -173,7 +249,10 @@ export function Home() {
           </div>
           <div className="space-y-4">
             {HOMEPAGE_FAQS.map((item) => (
-              <article key={item.question} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+              <article
+                key={item.question}
+                className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+              >
                 <h3 className="font-semibold text-white">{item.question}</h3>
                 <p className="mt-3 text-sm leading-7 text-gray-400">{item.answer}</p>
               </article>

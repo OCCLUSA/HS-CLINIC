@@ -21,23 +21,23 @@ Owner action required: this checklist must be completed from the Google account 
 Use URL Inspection, then click Test Live URL, then Request Indexing.
 
 - `https://drhaithamsharshar.com/`
-- `https://drhaithamsharshar.com/dental-tourism`
-- `https://drhaithamsharshar.com/dental-tourism/gulf`
-- `https://drhaithamsharshar.com/dental-tourism/saudi-arabia`
-- `https://drhaithamsharshar.com/dental-tourism/uae`
-- `https://drhaithamsharshar.com/dental-tourism/kuwait`
-- `https://drhaithamsharshar.com/dental-tourism/qatar`
-- `https://drhaithamsharshar.com/dental-tourism/oman`
-- `https://drhaithamsharshar.com/dental-tourism/bahrain`
-- `https://drhaithamsharshar.com/dental-tourism/europe`
-- `https://drhaithamsharshar.com/dental-tourism/uk`
-- `https://drhaithamsharshar.com/dental-tourism/germany`
-- `https://drhaithamsharshar.com/dental-tourism/gulf/dental-implant-travel-guide`
-- `https://drhaithamsharshar.com/dental-tourism/europe/dental-implant-travel-guide`
-- `https://drhaithamsharshar.com/send-your-records`
-- `https://drhaithamsharshar.com/dental-tourism/partners`
-- `https://drhaithamsharshar.com/services/dental-implants`
-- `https://drhaithamsharshar.com/contact`
+- `https://drhaithamsharshar.com/dental-tourism/`
+- `https://drhaithamsharshar.com/dental-tourism/gulf/`
+- `https://drhaithamsharshar.com/dental-tourism/saudi-arabia/`
+- `https://drhaithamsharshar.com/dental-tourism/uae/`
+- `https://drhaithamsharshar.com/dental-tourism/kuwait/`
+- `https://drhaithamsharshar.com/dental-tourism/qatar/`
+- `https://drhaithamsharshar.com/dental-tourism/oman/`
+- `https://drhaithamsharshar.com/dental-tourism/bahrain/`
+- `https://drhaithamsharshar.com/dental-tourism/europe/`
+- `https://drhaithamsharshar.com/dental-tourism/uk/`
+- `https://drhaithamsharshar.com/dental-tourism/germany/`
+- `https://drhaithamsharshar.com/dental-tourism/gulf/dental-implant-travel-guide/`
+- `https://drhaithamsharshar.com/dental-tourism/europe/dental-implant-travel-guide/`
+- `https://drhaithamsharshar.com/send-your-records/`
+- `https://drhaithamsharshar.com/dental-tourism/partners/`
+- `https://drhaithamsharshar.com/services/dental-implants/`
+- `https://drhaithamsharshar.com/contact/`
 
 ## Check After Submission
 

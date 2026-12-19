@@ -20,6 +20,16 @@ describe('patient contact analytics', () => {
     });
   });
 
+  it('attributes ChatGPT without forwarding the referring URL', () => {
+    vi.spyOn(document, 'referrer', 'get').mockReturnValue('https://chatgpt.com/c/private');
+    const gtag = vi.fn();
+    window.gtag = gtag;
+    trackPhoneClick('contact_ar');
+    expect(gtag).toHaveBeenCalledTimes(1);
+    expect(gtag.mock.calls[0][2].referral_channel).toBe('chatgpt');
+    expect(JSON.stringify(gtag.mock.calls)).not.toContain('private');
+  });
+
   it('sends phone click events', () => {
     const gtag = vi.fn();
     window.gtag = gtag;

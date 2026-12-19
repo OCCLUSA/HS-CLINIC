@@ -1,5 +1,5 @@
 import { Phone, MessageCircle } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useSiteSettings } from '@/hooks/useCmsData';
@@ -12,6 +12,7 @@ import { trackPhoneClick, trackWhatsAppClick } from '@/lib/analytics';
  */
 export function FloatingCTA() {
   const [isVisible, setIsVisible] = useState(false);
+  const reduceMotion = useReducedMotion() === true;
   const location = useLocation();
   const { settings } = useSiteSettings();
 
@@ -35,10 +36,12 @@ export function FloatingCTA() {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ y: 100, opacity: 0 }}
+          initial={reduceMotion ? false : { y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 100, opacity: 0 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+          exit={reduceMotion ? undefined : { y: 100, opacity: 0 }}
+          transition={
+            reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 30 }
+          }
           className="privacy-aware-cta fixed right-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] z-50 flex flex-col gap-3 transition-[bottom] duration-200 md:right-6 md:bottom-8"
           role="complementary"
           aria-label="Quick contact buttons"
@@ -50,7 +53,7 @@ export function FloatingCTA() {
             rel="noopener noreferrer"
             aria-label="Open WhatsApp third-party service"
             onClick={() => trackWhatsAppClick('floating_cta')}
-            className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-lg shadow-[#25D366]/30 transition-all duration-200 hover:scale-[1.03] hover:shadow-xl hover:shadow-[#25D366]/40"
+            className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-lg shadow-[#25D366]/30 transition-all duration-200 hover:scale-[1.03] hover:shadow-xl hover:shadow-[#25D366]/40 motion-reduce:transform-none motion-reduce:transition-none"
           >
             <MessageCircle className="h-6 w-6 text-white" />
           </a>
@@ -60,7 +63,7 @@ export function FloatingCTA() {
             href={`tel:${digits}`}
             aria-label="Call the clinic"
             onClick={() => trackPhoneClick('floating_cta')}
-            className="group bg-gold-500 shadow-gold-500/30 hover:shadow-gold-500/40 flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-all duration-200 hover:scale-[1.03] hover:shadow-xl"
+            className="group bg-gold-500 shadow-gold-500/30 hover:shadow-gold-500/40 flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-all duration-200 hover:scale-[1.03] hover:shadow-xl motion-reduce:transform-none motion-reduce:transition-none"
           >
             <Phone className="h-6 w-6 text-slate-950" />
           </a>

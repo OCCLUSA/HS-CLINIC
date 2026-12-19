@@ -18,14 +18,14 @@ describe('CyberHero', () => {
   it('renders the main heading text', () => {
     renderHero();
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Plan Your Confident Smile' })
+      screen.getByRole('heading', { level: 1, name: 'Complex Dental Rehabilitation in Cairo' })
     ).toBeInTheDocument();
   });
 
   it('renders the clinic service badge', () => {
     renderHero();
     expect(
-      screen.getByText(/Dental implants, smile design, and bite care in Cairo/i)
+      screen.getByText(/Dental implants · Digital bite analysis · Full mouth rehabilitation/i)
     ).toBeInTheDocument();
   });
 
@@ -33,6 +33,12 @@ describe('CyberHero', () => {
     renderHero();
     const ctaLink = screen.getByText(/Start With Your Records/i).closest('a');
     expect(ctaLink).toHaveAttribute('href', '/send-your-records');
+  });
+
+  it('offers separate patient assessment and dentist referral paths', () => {
+    renderHero();
+    expect(screen.getByRole('link', { name: 'Request a case assessment' })).toHaveAttribute('href', '/services/second-opinion/');
+    expect(screen.getByRole('link', { name: 'Refer a case' })).toHaveAttribute('href', '/refer-a-patient/');
   });
 
   it('renders the technology CTA link', () => {
