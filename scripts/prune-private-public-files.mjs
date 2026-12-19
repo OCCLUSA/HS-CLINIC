@@ -65,3 +65,10 @@ if (fs.existsSync(publicImagesRoot)) {
     }
   }
 }
+
+// The standard build creates this card before Vite. Keep its original quality
+// just as the approved release build does when generating it after Vite.
+if (!process.env.HS_CLINIC_BUILD_OUTPUT) {
+  const card = 'images/og-hs-clinic.webp';
+  fs.copyFileSync(path.resolve('public', card), path.join(distRoot, card));
+}
